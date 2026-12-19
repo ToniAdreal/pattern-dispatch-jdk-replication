@@ -1,0 +1,7 @@
+JDK25 switchSealed typeSwitch mechanism vs N (FIRST hit):
+N   typeSwitch_bytes  caller_C2_size  typeSwitch_C2_size  inline_fail_in_caller_C2  mech_result_ns
+16  249               520             480                 -  1.825
+20  305               520             480                 -  1.857
+24  361               592             480                 {'hot method too big': 1}  4.488
+28  417               592             480                 {'hot method too big': 1}  4.469
+32  473               592             480                 {'hot method too big': 1}  4.691

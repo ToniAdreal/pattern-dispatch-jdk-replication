@@ -1,0 +1,762 @@
+
+===== instanceofPatternOpen32_LAST jdk21 =====
+tasks for instanceofPatternOpen32: 2
+-- task compile_id=617 method=jot.bench.DispatchBench instanceofPatternOpen32 ()I level=3 bytes=657
+-- task compile_id=624 method=jot.bench.DispatchBench instanceofPatternOpen32 ()I level=None bytes=657
+typeSwitch method ids: 0
+   branches in compile_id=624: 32
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+     branch bci=None count=None taken=38414 not_taken=0
+uncommon_trap reasons: {'unstable_if': 220, 'null_check': 97, 'range_check': 64, 'predicate': 27, 'profile_predicate': 27, 'loop_limit_check': 27}
+
+===== instanceofPatternOpen32_LAST jdk25 =====
+tasks for instanceofPatternOpen32: 2
+-- task compile_id=631 method=jot.bench.DispatchBench instanceofPatternOpen32 ()I level=3 bytes=657
+-- task compile_id=638 method=jot.bench.DispatchBench instanceofPatternOpen32 ()I level=None bytes=657
+typeSwitch method ids: 0
+   branches in compile_id=638: 32
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+     branch bci=None count=None taken=6657 not_taken=0
+uncommon_trap reasons: {'null_check': 58, 'unstable_if': 50, 'range_check': 36, 'predicate': 19, 'profile_predicate': 19, 'auto_vectorization_check': 19}
+
+===== switchSealed32_FIRST jdk21 =====
+tasks for switchSealed32: 2
+-- task compile_id=725 method=jot.bench.DispatchBench switchSealed32 ()I level=3 bytes=730
+   call bci=None method=linkToTargetMethod count=None prof_factor=None
+   call bci=None method=getReferenceAcquire count=None prof_factor=None
+   call bci=None method=allocateUninitializedArray0 count=None prof_factor=None
+   call bci=None method=arraycopy count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=findTreeNode count=None prof_factor=None
+   call bci=None method=initTable count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=hasBooleanAttributes count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=checkIndex count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=checkIndex count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   call bci=None method=invokeStatic count=None prof_factor=None
+   call bci=None method=getBytes count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=getMethodHandle count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=<init> count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee's klass not linked yet
+-- task compile_id=743 method=jot.bench.DispatchBench switchSealed32 ()I level=None bytes=730
+   call bci=None method=linkToTargetMethod count=16851 prof_factor=1.000000
+   call bci=None method=invokeBasic count=17800 prof_factor=0.988135
+   call bci=None method=invoke count=17800 prof_factor=0.999999
+   call bci=None method=invokeBasic count=18015 prof_factor=0.966866
+   call bci=None method=invoke count=18015 prof_factor=0.999999
+   call bci=None method=invokeBasic count=18276 prof_factor=0.983679
+   call bci=None method=invoke count=18276 prof_factor=0.999999
+   call bci=None method=invokeBasic count=18515 prof_factor=0.988309
+   call bci=None method=invokeBasic count=18515 prof_factor=0.988309
+   call bci=None method=checkIndex count=18515 prof_factor=0.999999
+   call bci=None method=checkIndex count=8289 prof_factor=1.000000
+   call bci=None method=invokeBasic count=18015 prof_factor=0.966866
+   call bci=None method=internalMemberName count=18015 prof_factor=0.999999
+   call bci=None method=linkToStatic count=19276 prof_factor=0.933953
+   call bci=None method=invokeStatic count=19276 prof_factor=0.999999
+   call bci=None method=invokeBasic count=19456 prof_factor=0.989840
+   call bci=None method=linkToStatic count=19456 prof_factor=0.989840
+   call bci=None method=isNull count=19456 prof_factor=0.999999
+   call bci=None method=profileBoolean count=18015 prof_factor=0.966866
+   call bci=None method=invokeBasic count=18015 prof_factor=0.966866
+   call bci=None method=delegate count=18015 prof_factor=0.999999
+   call bci=None method=invoke count=20298 prof_factor=0.889055
+   call bci=None method=invokeBasic count=20298 prof_factor=0.889055
+   call bci=None method=linkToStatic count=20298 prof_factor=0.999999
+   call bci=None method=invokeBasic count=20991 prof_factor=0.978273
+   call bci=None method=invoke count=20991 prof_factor=0.999999
+   call bci=None method=linkToStatic count=21509 prof_factor=0.965388
+   call bci=None method=invoke count=21509 prof_factor=0.999999
+   call bci=None method=invokeBasic count=21761 prof_factor=0.986107
+   call bci=None method=invokeSpecial count=21761 prof_factor=0.999999
+   call bci=None method=invokeBasic count=22109 prof_factor=0.986209
+   call bci=None method=linkToSpecial count=22109 prof_factor=0.986209
+   call bci=None method=isInstance count=22109 prof_factor=0.999999
+   call bci=None method=profileBoolean count=21509 prof_factor=0.965388
+   call bci=None method=linkToStatic count=21509 prof_factor=0.965388
+   call bci=None method=delegate count=21509 prof_factor=0.999999
+   call bci=None method=invoke count=24291 prof_factor=0.887221
+   call bci=None method=linkToStatic count=24291 prof_factor=0.887221
+   call bci=None method=invoke count=24291 prof_factor=0.999999
+typeSwitch method ids: 0
+   branches in compile_id=743: 3
+     branch bci=None count=None taken=20139 not_taken=0
+     branch bci=None count=None taken=20505 not_taken=0
+     branch bci=None count=None taken=0 not_taken=24402
+uncommon_trap reasons: {'null_check': 112, 'unstable_if': 90, 'range_check': 69, 'predicate': 30, 'profile_predicate': 30, 'loop_limit_check': 30}
+
+===== switchSealed32_FIRST jdk25 =====
+tasks for switchSealed32: 2
+-- task compile_id=674 method=jot.bench.DispatchBench switchSealed32 ()I level=2 bytes=730
+   call bci=None method=<init> count=None prof_factor=None
+   call bci=None method=newArray count=None prof_factor=None
+   call bci=None method=consume count=None prof_factor=None
+   call bci=None method=getClass count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=length count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee's klass not linked yet
+-- task compile_id=682 method=jot.bench.DispatchBench switchSealed32 ()I level=None bytes=730
+   call bci=None method=<init> count=15174 prof_factor=1.000000
+   call bci=None method=invokeBasic count=15174 prof_factor=1.000000
+   call bci=None method=invokeStatic count=15174 prof_factor=0.999999
+   call bci=None method=internalMemberName count=15174 prof_factor=1.000000
+   call bci=None method=linkToStatic count=15174 prof_factor=1.000000
+   call bci=None method=typeSwitch count=15174 prof_factor=0.999999
+   inline_fail bci=None method=None reason=hot method too big
+typeSwitch method ids: 2
+uncommon_trap reasons: {'null_check': 59, 'unstable_if': 48, 'range_check': 44, 'predicate': 23, 'profile_predicate': 23, 'auto_vectorization_check': 23}
+
+===== switchSealed16_FIRST jdk21 =====
+tasks for switchSealed16: 2
+-- task compile_id=670 method=jot.bench.SuppBench switchSealed16 ()I level=3 bytes=394
+   call bci=None method=linkToTargetMethod count=None prof_factor=None
+   call bci=None method=copyOf count=None prof_factor=None
+   call bci=None method=max count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=getFromHashMap count=None prof_factor=None
+   call bci=None method=allowSecurityManager count=None prof_factor=None
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=asType count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=returnType count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=linkToStatic count=None prof_factor=None
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=linkToStatic count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=profileBoolean count=None prof_factor=None
+   call bci=None method=invokeBasic count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   call bci=None method=linkToSpecial count=None prof_factor=None
+   call bci=None method=invoke count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=profileBoolean count=None prof_factor=None
+   inline_fail bci=None method=None reason=don't inline by annotation
+   call bci=None method=returnType count=None prof_factor=None
+   call bci=None method=<init> count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee's klass not linked yet
+-- task compile_id=689 method=jot.bench.SuppBench switchSealed16 ()I level=None bytes=394
+   call bci=None method=linkToTargetMethod count=26465 prof_factor=1.000000
+   call bci=None method=invokeBasic count=27432 prof_factor=0.986361
+   call bci=None method=invoke count=27432 prof_factor=0.999999
+   call bci=None method=invokeBasic count=27683 prof_factor=0.980169
+   call bci=None method=invoke count=27683 prof_factor=0.999999
+   call bci=None method=invokeBasic count=27942 prof_factor=0.986350
+   call bci=None method=invoke count=27942 prof_factor=0.999999
+   call bci=None method=invokeBasic count=28165 prof_factor=0.992334
+   call bci=None method=invokeBasic count=28165 prof_factor=0.992334
+   call bci=None method=checkIndex count=28165 prof_factor=0.999999
+   call bci=None method=checkIndex count=27101 prof_factor=1.000000
+   call bci=None method=invokeBasic count=27683 prof_factor=0.980169
+   call bci=None method=internalMemberName count=27683 prof_factor=0.999999
+   call bci=None method=linkToStatic count=29055 prof_factor=0.949316
+   call bci=None method=invokeStatic count=29055 prof_factor=0.999999
+   call bci=None method=invokeBasic count=29225 prof_factor=0.993289
+   call bci=None method=linkToStatic count=29225 prof_factor=0.993289
+   call bci=None method=isNull count=29225 prof_factor=0.999999
+   call bci=None method=profileBoolean count=27683 prof_factor=0.980169
+   call bci=None method=invokeBasic count=27683 prof_factor=0.980169
+   call bci=None method=delegate count=27683 prof_factor=0.999999
+   call bci=None method=invoke count=30011 prof_factor=0.919747
+   call bci=None method=invokeBasic count=30011 prof_factor=0.919747
+   call bci=None method=linkToStatic count=30011 prof_factor=0.999999
+   call bci=None method=invokeBasic count=30542 prof_factor=0.985731
+   call bci=None method=invoke count=30542 prof_factor=0.999999
+   call bci=None method=linkToStatic count=30975 prof_factor=0.983504
+   call bci=None method=invoke count=30975 prof_factor=0.999999
+   call bci=None method=invokeBasic count=31217 prof_factor=0.990861
+   call bci=None method=invokeSpecial count=31217 prof_factor=0.999999
+   call bci=None method=invokeBasic count=31563 prof_factor=0.991005
+   call bci=None method=linkToSpecial count=31563 prof_factor=0.991005
+   call bci=None method=isInstance count=31563 prof_factor=0.999999
+   call bci=None method=profileBoolean count=30975 prof_factor=0.983504
+   call bci=None method=linkToStatic count=30975 prof_factor=0.983504
+   call bci=None method=delegate count=30975 prof_factor=0.999999
+   call bci=None method=invoke count=32211 prof_factor=0.960459
+   call bci=None method=linkToStatic count=32211 prof_factor=0.960459
+   call bci=None method=invoke count=32211 prof_factor=0.999999
+typeSwitch method ids: 0
+   branches in compile_id=689: 3
+     branch bci=None count=None taken=29910 not_taken=0
+     branch bci=None count=None taken=30255 not_taken=0
+     branch bci=None count=None taken=0 not_taken=32510
+uncommon_trap reasons: {'null_check': 91, 'unstable_if': 63, 'range_check': 58, 'predicate': 23, 'profile_predicate': 23, 'loop_limit_check': 23}
+
+===== switchSealed16_FIRST jdk25 =====
+tasks for switchSealed16: 2
+-- task compile_id=612 method=jot.bench.SuppBench switchSealed16 ()I level=3 bytes=394
+   call bci=None method=ensureCapacityNewCoder count=None prof_factor=None
+   call bci=None method=hashCodeOfUnsigned count=None prof_factor=None
+   call bci=None method=consume count=None prof_factor=None
+   call bci=None method=getClass count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee is too large
+   call bci=None method=checkIndex count=None prof_factor=None
+   inline_fail bci=None method=None reason=callee's klass not linked yet
+-- task compile_id=620 method=jot.bench.SuppBench switchSealed16 ()I level=None bytes=394
+   call bci=None method=ensureCapacityNewCoder count=17234 prof_factor=1.000000
+   call bci=None method=invokeBasic count=20175 prof_factor=0.962744
+   call bci=None method=invokeStatic count=20175 prof_factor=0.999999
+   call bci=None method=max count=20681 prof_factor=0.963651
+   call bci=None method=linkToStatic count=20681 prof_factor=0.963651
+   call bci=None method=typeSwitch count=20681 prof_factor=0.999999
+   call bci=None method=checkIndex count=15636 prof_factor=1.000000
+   call bci=None method=checkIndex count=16400 prof_factor=0.968803
+typeSwitch method ids: 2
+   branches in compile_id=620: 2
+     branch bci=None count=None taken=16148 not_taken=0
+     branch bci=None count=None taken=0 not_taken=16148
+uncommon_trap reasons: {'null_check': 48, 'unstable_if': 36, 'range_check': 28, 'predicate': 15, 'profile_predicate': 15, 'auto_vectorization_check': 15}

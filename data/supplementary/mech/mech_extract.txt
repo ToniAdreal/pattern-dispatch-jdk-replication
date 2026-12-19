@@ -1,0 +1,190 @@
+
+===== instanceofPatternOpen32_LAST jdk21 =====
+task_queued for instanceofPatternOpen32: 7
+  queued: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  queued: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  queued: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jm
+  queued: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jm
+nmethod for instanceofPatternOpen32: 7
+  nmethod: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  nmethod: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  nmethod: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;
+  nmethod: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;
+inline entries total=3011 relevant=0
+typeSwitch-related XML tags: 0
+uncommon_trap total=495
+PrintInlining/console lines mentioning instanceofPatternOpen32: 22
+  pi: # VM options: -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -XX:+PrintCompilation -XX:+LogCompilation -XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_instanceofPatt
+  pi: # Benchmark: jot.bench.DispatchBench.instanceofPatternOpen32
+  pi: 385  617       3       jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)
+  pi: 390  624       4       jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)
+  pi: 392  617       3       jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   made not entrant
+  pi: 392  626 %     3       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub @ 13 (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   force inline by CompileCommand
+  pi: 394  627       3       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   force inline by CompileCommand
+  pi: 395  628 %     4       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub @ 13 (57 bytes)
+  pi: 400  626 %     3       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+  pi: @ 17   jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   force inline by CompileCommand
+JMH mech-run result ns/op: []
+
+===== instanceofPatternOpen32_LAST jdk25 =====
+task_queued for instanceofPatternOpen32: 7
+  queued: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  queued: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  queued: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jm
+  queued: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jm
+nmethod for instanceofPatternOpen32: 7
+  nmethod: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  nmethod: jot.bench.DispatchBench instanceofPatternOpen32 ()I
+  nmethod: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;
+  nmethod: jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest instanceofPatternOpen32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;
+inline entries total=2976 relevant=0
+typeSwitch-related XML tags: 0
+uncommon_trap total=247
+PrintInlining/console lines mentioning instanceofPatternOpen32: 21
+  pi: # VM options: -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -XX:+PrintCompilation -XX:+LogCompilation -XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_instanceofPatt
+  pi: # Benchmark: jot.bench.DispatchBench.instanceofPatternOpen32
+  pi: 312  631       3       jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)
+  pi: 313  638       4       jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)
+  pi: 314  631       3       jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   made not entrant: not used
+  pi: 316  640 %     3       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub @ 13 (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   force inline by CompileCommand
+  pi: 317  641       3       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   force inline by CompileCommand
+  pi: 319  642 %     4       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub @ 13 (57 bytes)
+  pi: 321  640 %     3       jot.bench.jmh_generated.DispatchBench_instanceofPatternOpen32_jmhTest::instanceofPatternOpen32_avgt_jmhStub @ 13 (57 bytes)   made not entrant: OSR invalidation of lower level
+  pi: @ 17   jot.bench.DispatchBench::instanceofPatternOpen32 (657 bytes)   force inline by CompileCommand
+JMH mech-run result ns/op: []
+
+===== switchSealed32_FIRST jdk21 =====
+task_queued for switchSealed32: 8
+  queued: jot.bench.DispatchBench switchSealed32 ()I
+  queued: jot.bench.DispatchBench switchSealed32 ()I
+  queued: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResul
+  queued: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResul
+nmethod for switchSealed32: 8
+  nmethod: jot.bench.DispatchBench switchSealed32 ()I
+  nmethod: jot.bench.DispatchBench switchSealed32 ()I
+  nmethod: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/i
+  nmethod: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/i
+inline entries total=4190 relevant=0
+typeSwitch-related XML tags: 0
+uncommon_trap total=409
+PrintInlining/console lines mentioning switchSealed32: 26
+  pi: # VM options: -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -XX:+PrintCompilation -XX:+LogCompilation -XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed32
+  pi: # Benchmark: jot.bench.DispatchBench.switchSealed32
+  pi: 404  725       3       jot.bench.DispatchBench::switchSealed32 (730 bytes)
+  pi: 422  743       4       jot.bench.DispatchBench::switchSealed32 (730 bytes)
+  pi: 424  725       3       jot.bench.DispatchBench::switchSealed32 (730 bytes)   made not entrant
+  pi: 429  746 %     3       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub @ 13 (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::switchSealed32 (730 bytes)   force inline by CompileCommand
+  pi: @ 14  449  747 %     4       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub @ 13 (57 bytes)
+  pi: 452  746 %     3       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+  pi: @ 17   jot.bench.DispatchBench::switchSealed32 (730 bytes)   force inline by CompileCommand
+  pi: 452  748       4       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::switchSealed32 (730 bytes)   force inline by CompileCommand
+JMH mech-run result ns/op: []
+
+===== switchSealed32_FIRST jdk25 =====
+task_queued for switchSealed32: 7
+  queued: jot.bench.DispatchBench switchSealed32 ()I
+  queued: jot.bench.DispatchBench switchSealed32 ()I
+  queued: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResul
+  queued: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResul
+nmethod for switchSealed32: 7
+  nmethod: jot.bench.DispatchBench switchSealed32 ()I
+  nmethod: jot.bench.DispatchBench switchSealed32 ()I
+  nmethod: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/i
+  nmethod: jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest switchSealed32_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/i
+inline entries total=3143 relevant=0
+typeSwitch-related XML tags: 12
+  ts: <task_queued compile_id='677' method='jot.bench.DispatchBench$$TypeSwitch/0x000000004206d338 typeSwitch (Ljava/lang/Object;I)I' bytes='473' count='896' iicount='896' level='3' stamp='0.323' comment='tiered' hot_count='896'/>
+  ts: <nmethod compile_id='677' compiler='c1' level='2' entry='0x00007f63844b9580' size='4280' address='0x00007f63844b9488' relocation_offset='-1143096920' insts_offset='248' stub_offset='4224' scopes_data_offset='-1143096976' scopes_pcs_offset='
+  ts: <task_queued compile_id='683' method='jot.bench.DispatchBench$$TypeSwitch/0x000000004206d338 typeSwitch (Ljava/lang/Object;I)I' bytes='473' count='21010' iicount='21010' stamp='0.327' comment='tiered' hot_count='21010'/>
+  ts: <nmethod compile_id='683' compiler='c2' level='4' entry='0x00007f638befc080' size='480' address='0x00007f638befbf88' relocation_offset='-1072066184' insts_offset='248' stub_offset='448' scopes_data_offset='-1072066944' scopes_pcs_offset='-1
+  ts: <task compile_id='677' method='jot.bench.DispatchBench$$TypeSwitch/0x000000004206d338 typeSwitch (Ljava/lang/Object;I)I' bytes='473' count='15822' iicount='15822' level='2' stamp='0.327'>
+  ts: <method id='1387' holder='1386' name='typeSwitch' return='1210' arguments='1217 1210' flags='25' bytes='473' iicount='16138'/>
+  ts: <method id='1437' holder='1436' name='typeSwitch' return='1210' arguments='1217 1210' flags='25' bytes='473' compile_id='677' compiler='c1' level='2' iicount='21010'/>
+  ts: <task compile_id='683' method='jot.bench.DispatchBench$$TypeSwitch/0x000000004206d338 typeSwitch (Ljava/lang/Object;I)I' bytes='473' count='27495' iicount='27495' stamp='0.328'>
+uncommon_trap total=276
+PrintInlining/console lines mentioning switchSealed32: 21
+  pi: # VM options: -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -XX:+PrintCompilation -XX:+LogCompilation -XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed32
+  pi: # Benchmark: jot.bench.DispatchBench.switchSealed32
+  pi: 325  674       2       jot.bench.DispatchBench::switchSealed32 (730 bytes)
+  pi: 327  682       4       jot.bench.DispatchBench::switchSealed32 (730 bytes)
+  pi: 328  674       2       jot.bench.DispatchBench::switchSealed32 (730 bytes)   made not entrant: not used
+  pi: 331  685 %     3       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub @ 13 (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::switchSealed32 (730 bytes)   force inline by CompileCommand
+  pi: 333  686       3       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub (57 bytes)
+  pi: @ 17   jot.bench.DispatchBench::switchSealed32 (730 bytes)   force inline by CompileCommand
+  pi: 334  687 %     4       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub @ 13 (57 bytes)
+  pi: 337  685 %     3       jot.bench.jmh_generated.DispatchBench_switchSealed32_jmhTest::switchSealed32_avgt_jmhStub @ 13 (57 bytes)   made not entrant: OSR invalidation of lower level
+  pi: @ 17   jot.bench.DispatchBench::switchSealed32 (730 bytes)   force inline by CompileCommand
+JMH mech-run result ns/op: []
+
+===== switchSealed16_FIRST jdk21 =====
+task_queued for switchSealed16: 7
+  queued: jot.bench.SuppBench switchSealed16 ()I
+  queued: jot.bench.SuppBench switchSealed16 ()I
+  queued: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;L
+  queued: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;L
+nmethod for switchSealed16: 7
+  nmethod: jot.bench.SuppBench switchSealed16 ()I
+  nmethod: jot.bench.SuppBench switchSealed16 ()I
+  nmethod: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/infra
+  nmethod: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/infra
+inline entries total=3420 relevant=0
+typeSwitch-related XML tags: 0
+uncommon_trap total=322
+PrintInlining/console lines mentioning switchSealed16: 22
+  pi: # VM options: -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -XX:+PrintCompilation -XX:+LogCompilation -XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed16
+  pi: # Benchmark: jot.bench.SuppBench.switchSealed16
+  pi: 374  670       3       jot.bench.SuppBench::switchSealed16 (394 bytes)
+  pi: 385  689       4       jot.bench.SuppBench::switchSealed16 (394 bytes)
+  pi: 386  670       3       jot.bench.SuppBench::switchSealed16 (394 bytes)   made not entrant
+  pi: 390  691 %     3       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub @ 13 (57 bytes)
+  pi: @ 17   jot.bench.SuppBench::switchSealed16 (394 bytes)   force inline by CompileCommand
+  pi: 399  692       3       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub (57 bytes)
+  pi: @ 17   jot.bench.SuppBench::switchSealed16 (394 bytes)   force inline by CompileCommand
+  pi: 409  693 %     4       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub @ 13 (57 bytes)
+  pi: 412  691 %     3       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+  pi: @ 17   jot.bench.SuppBench::switchSealed16 (394 bytes)   force inline by CompileCommand
+JMH mech-run result ns/op: []
+
+===== switchSealed16_FIRST jdk25 =====
+task_queued for switchSealed16: 7
+  queued: jot.bench.SuppBench switchSealed16 ()I
+  queued: jot.bench.SuppBench switchSealed16 ()I
+  queued: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;L
+  queued: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;L
+nmethod for switchSealed16: 7
+  nmethod: jot.bench.SuppBench switchSealed16 ()I
+  nmethod: jot.bench.SuppBench switchSealed16 ()I
+  nmethod: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/infra
+  nmethod: jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest switchSealed16_avgt_jmhStub (Lorg/openjdk/jmh/runner/InfraControl;Lorg/openjdk/jmh/results/RawResults;Lorg/openjdk/jmh/infra/BenchmarkParams;Lorg/openjdk/jmh/infra
+inline entries total=2368 relevant=0
+typeSwitch-related XML tags: 12
+  ts: <task_queued compile_id='615' method='jot.bench.SuppBench$$TypeSwitch/0x000000000d05f810 typeSwitch (Ljava/lang/Object;I)I' bytes='249' count='768' iicount='768' level='3' stamp='0.295' comment='tiered' hot_count='768'/>
+  ts: <nmethod compile_id='615' compiler='c1' level='3' entry='0x000072d5d049cf80' size='5776' address='0x000072d5d049ce88' relocation_offset='-1144200344' insts_offset='248' stub_offset='5720' scopes_data_offset='-1144200400' scopes_pcs_offset='
+  ts: <task_queued compile_id='619' method='jot.bench.SuppBench$$TypeSwitch/0x000000000d05f810 typeSwitch (Ljava/lang/Object;I)I' bytes='249' count='5632' iicount='5632' stamp='0.296' comment='tiered' hot_count='5632'/>
+  ts: <nmethod compile_id='619' compiler='c2' level='4' entry='0x000072d5d7ef8880' size='480' address='0x000072d5d7ef8788' relocation_offset='-1071888984' insts_offset='248' stub_offset='448' scopes_data_offset='-1071889072' scopes_pcs_offset='-1
+  ts: <task compile_id='615' method='jot.bench.SuppBench$$TypeSwitch/0x000000000d05f810 typeSwitch (Ljava/lang/Object;I)I' bytes='249' count='1799' iicount='1799' level='3' stamp='0.295'>
+  ts: <method id='1387' holder='1386' name='typeSwitch' return='1210' arguments='1217 1210' flags='25' bytes='249' iicount='1974'/>
+  ts: <task compile_id='619' method='jot.bench.SuppBench$$TypeSwitch/0x000000000d05f810 typeSwitch (Ljava/lang/Object;I)I' bytes='249' count='9561' iicount='9563' stamp='0.296'>
+  ts: <method id='1387' holder='1386' name='typeSwitch' return='1210' arguments='1217 1210' flags='25' bytes='249' compile_id='615' compiler='c1' level='3' iicount='10287'/>
+uncommon_trap total=198
+PrintInlining/console lines mentioning switchSealed16: 21
+  pi: # VM options: -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -XX:+PrintCompilation -XX:+LogCompilation -XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed16
+  pi: # Benchmark: jot.bench.SuppBench.switchSealed16
+  pi: 295  612       3       jot.bench.SuppBench::switchSealed16 (394 bytes)
+  pi: 296  620       4       jot.bench.SuppBench::switchSealed16 (394 bytes)
+  pi: 298  612       3       jot.bench.SuppBench::switchSealed16 (394 bytes)   made not entrant: not used
+  pi: 300  622 %     3       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub @ 13 (57 bytes)
+  pi: @ 17   jot.bench.SuppBench::switchSealed16 (394 bytes)   force inline by CompileCommand
+  pi: 301  623       3       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub (57 bytes)
+  pi: @ 17   jot.bench.SuppBench::switchSealed16 (394 bytes)   force inline by CompileCommand
+  pi: 302  624 %     4       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub @ 13 (57 bytes)
+  pi: 304  622 %     3       jot.bench.jmh_generated.SuppBench_switchSealed16_jmhTest::switchSealed16_avgt_jmhStub @ 13 (57 bytes)   made not entrant: OSR invalidation of lower level
+  pi: @ 17   jot.bench.SuppBench::switchSealed16 (394 bytes)   force inline by CompileCommand
+JMH mech-run result ns/op: []

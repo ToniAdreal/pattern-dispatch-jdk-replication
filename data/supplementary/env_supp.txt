@@ -1,0 +1,55 @@
+=== SUPP ENV ===
+2026-12-19T06:33:57+08:00
+Linux Jeremiahlaptop 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+ 06:33:57 up 7 days, 10:45,  4 users,  load average: 0.10, 0.39, 0.95
+4
+--- JDK21 ---
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+--- JDK25 ---
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+--- javac21 ---
+javac 21.0.13.1
+--- hsdis search ---
+(empty above = no hsdis; PrintAssembly unavailable, LogCompilation+PrintInlining used)
+model name	: AMD Ryzen 7 4800H with Radeon Graphics
+MemTotal:       12250784 kB
+--- main matrix md5 (pre) ---
+bcf8fa145fa2723117a5e135e62388c2  data/jmh_jdk21_primary.json
+feda6de9abd5dec88948a66893a3fa84  data/jmh_jdk25_primary.json
+e23eca17bc6927e2c599c0d8ff3fcc07  data/jmh_jdk21_secondary.json
+29bce068a1079825b2e6409ef30644f2  data/jmh_jdk25_secondary.json
+=== SUPP POST ===
+2026-12-19T06:46:31+08:00
+ 06:46:31 up 7 days, 10:57,  4 users,  load average: 1.10, 1.07, 1.03
+--- main matrix md5 (post, must match pre) ---
+bcf8fa145fa2723117a5e135e62388c2  data/jmh_jdk21_primary.json
+feda6de9abd5dec88948a66893a3fa84  data/jmh_jdk25_primary.json
+e23eca17bc6927e2c599c0d8ff3fcc07  data/jmh_jdk21_secondary.json
+29bce068a1079825b2e6409ef30644f2  data/jmh_jdk25_secondary.json
+--- supplementary outputs ---
+824fc38dd8a7519edfb7c23156fb803a  /home/instinct/sqj-work/handoff/jot/data/supplementary/jmh_jdk21_threshold.json
+efe9f6d4185b2f9f3c5ca9d01e3c3cda  /home/instinct/sqj-work/handoff/jot/data/supplementary/jmh_jdk25_threshold.json
+e38280f8914eb9d07f91e01ebfd40b57  /home/instinct/sqj-work/handoff/jot/data/supplementary/smoke_supp.json
+22371dad20aa52d468be656219850040  /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/jmh_instanceofPatternOpen32_LAST_jdk21.json
+cbab28213672a93c95e4c3ac806cf993  /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/jmh_instanceofPatternOpen32_LAST_jdk25.json
+efe4442bee7ebaa89ffd21c98c2640f4  /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/jmh_switchSealed16_FIRST_jdk21.json
+0e21080bb734170586ea28e2ac9c72df  /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/jmh_switchSealed16_FIRST_jdk25.json
+194cc278a5cc8a0f107c10b9f0764c56  /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/jmh_switchSealed32_FIRST_jdk21.json
+310c0333554fc1dc8d0487425e56b4e5  /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/jmh_switchSealed32_FIRST_jdk25.json
+ 2591872 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_instanceofPatternOpen32_LAST_jdk21.xml
+ 2314291 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_instanceofPatternOpen32_LAST_jdk25.xml
+ 2846905 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed16_FIRST_jdk21.xml
+ 2021523 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed16_FIRST_jdk25.xml
+ 3264750 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed32_FIRST_jdk21.xml
+ 2434701 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed32_FIRST_jdk25.xml
+  367473 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/console_instanceofPatternOpen32_LAST_jdk21.log
+  396841 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/console_instanceofPatternOpen32_LAST_jdk25.log
+  434390 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/console_switchSealed16_FIRST_jdk21.log
+  331453 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/console_switchSealed16_FIRST_jdk25.log
+  533435 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/console_switchSealed32_FIRST_jdk21.log
+  419659 /home/instinct/sqj-work/handoff/jot/data/supplementary/mech/console_switchSealed32_FIRST_jdk25.log
+17957293 total

@@ -1,0 +1,62 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "jot.bench.DispatchBench.instanceofPatternOpen32",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/instinct/sqj-work/tools/jdk25/bin/java",
+        "jvmArgs" : [
+            "-XX:+UnlockDiagnosticVMOptions",
+            "-XX:+PrintInlining",
+            "-XX:+PrintCompilation",
+            "-XX:+LogCompilation",
+            "-XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_instanceofPatternOpen32_LAST_jdk25.xml"
+        ],
+        "jdkVersion" : "25.0.5.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.5.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "hit" : "LAST",
+            "nullPct" : "0"
+        },
+        "primaryMetric" : {
+            "score" : 1.101457739350164,
+            "scoreError" : 0.08286729684055628,
+            "scoreConfidence" : [
+                1.0185904425096075,
+                1.1843250361907203
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.096964606694188,
+                "50.0" : 1.1013610753091276,
+                "90.0" : 1.106047536047176,
+                "95.0" : 1.106047536047176,
+                "99.0" : 1.106047536047176,
+                "99.9" : 1.106047536047176,
+                "99.99" : 1.106047536047176,
+                "99.999" : 1.106047536047176,
+                "99.9999" : 1.106047536047176,
+                "100.0" : 1.106047536047176
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.096964606694188,
+                    1.1013610753091276,
+                    1.106047536047176
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

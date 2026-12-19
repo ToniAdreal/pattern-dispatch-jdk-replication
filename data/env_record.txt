@@ -1,0 +1,38 @@
+=== ENV ===
+2026-12-19T02:58:11+08:00
+Linux Jeremiahlaptop 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+ 02:58:11 up 7 days,  7:20,  4 users,  load average: 0.27, 0.65, 2.18
+4
+--- JDK21 ---
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+--- JDK25 ---
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+--- javac21 ---
+javac 21.0.13.1
+JMH 1.37 jars:
+-rw-rw-r-- 1 instinct instinct 552986 Dec 15 20:09 /home/instinct/sqj-work/.m2/org/openjdk/jmh/jmh-core/1.37/jmh-core-1.37.jar
+-rw-rw-r-- 1 instinct instinct  30881 Dec 15 20:09 /home/instinct/sqj-work/.m2/org/openjdk/jmh/jmh-generator-annprocess/1.37/jmh-generator-annprocess-1.37.jar
+model name	: AMD Ryzen 7 4800H with Radeon Graphics
+MemTotal:       12250784 kB
+=== POST ENV ===
+2026-12-19T04:55:23+08:00
+ 04:55:23 up 7 days,  9:12,  4 users,  load average: 1.12, 1.12, 1.09
+a5fcbdd400ecc069c49053971682fd83  data/jmh_jdk21_loadonly.json
+bcf8fa145fa2723117a5e135e62388c2  data/jmh_jdk21_primary.json
+e23eca17bc6927e2c599c0d8ff3fcc07  data/jmh_jdk21_secondary.json
+56ac093262f9cba07d157e940015294b  data/jmh_jdk25_loadonly.json
+feda6de9abd5dec88948a66893a3fa84  data/jmh_jdk25_primary.json
+29bce068a1079825b2e6409ef30644f2  data/jmh_jdk25_secondary.json
+e7c8620be9484dcd0d03b6d2e9826f29  data/smoke.json
+  4023 data/jmh_jdk21_loadonly.json
+324068 data/jmh_jdk21_primary.json
+ 80865 data/jmh_jdk21_secondary.json
+  4017 data/jmh_jdk25_loadonly.json
+323496 data/jmh_jdk25_primary.json
+ 80893 data/jmh_jdk25_secondary.json
+  1642 data/smoke.json
+819004 total

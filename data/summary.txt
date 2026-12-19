@@ -1,0 +1,544 @@
+total combos: 404 (jdk21=202, jdk25=202)
+interpretable pairwise diffs: 567 / 1800
+
+== loadOnly ==
+jdk21 hit=UNIFORM null=0: 2.325 ns [2.267,2.382]
+jdk21 hit=UNIFORM null=10: 2.514 ns [2.395,2.632]
+jdk25 hit=UNIFORM null=0: 2.295 ns [2.278,2.312]
+jdk25 hit=UNIFORM null=10: 2.342 ns [2.328,2.355]
+
+== position gradients FIRST->LAST (null=0) ==
+jdk21 instanceofPatternOpen16: FIRST 1.18 -> LAST 2.67 (+127.3%) POSITION-SENSITIVE
+jdk21 instanceofPatternOpen32: FIRST 1.17 -> LAST 4.93 (+320.6%) POSITION-SENSITIVE
+jdk21 instanceofPatternOpen4: FIRST 1.17 -> LAST 1.22 (+4.6%) 
+jdk21 instanceofPatternOpen8: FIRST 1.18 -> LAST 1.64 (+38.9%) 
+jdk21 instanceofPatternSealed16: FIRST 1.18 -> LAST 1.20 (+1.9%) 
+jdk21 instanceofPatternSealed32: FIRST 1.17 -> LAST 1.18 (+0.6%) 
+jdk21 instanceofPatternSealed4: FIRST 1.16 -> LAST 1.18 (+2.3%) 
+jdk21 instanceofPatternSealed8: FIRST 1.17 -> LAST 1.18 (+1.0%) 
+jdk21 switchOpen16: FIRST 1.12 -> LAST 1.17 (+4.3%) 
+jdk21 switchOpen32: FIRST 1.12 -> LAST 1.12 (-0.4%) 
+jdk21 switchOpen4: FIRST 1.12 -> LAST 1.12 (+0.1%) 
+jdk21 switchOpen8: FIRST 1.12 -> LAST 1.11 (-0.4%) 
+jdk21 switchSealed16: FIRST 1.17 -> LAST 1.17 (-0.2%) 
+jdk21 switchSealed32: FIRST 1.16 -> LAST 1.17 (+1.0%) 
+jdk21 switchSealed4: FIRST 1.17 -> LAST 1.18 (+0.7%) 
+jdk21 switchSealed8: FIRST 1.17 -> LAST 1.14 (-2.3%) 
+jdk21 traditionalOpen16: FIRST 1.17 -> LAST 2.65 (+126.8%) POSITION-SENSITIVE
+jdk21 traditionalOpen32: FIRST 1.20 -> LAST 4.84 (+304.1%) POSITION-SENSITIVE
+jdk21 traditionalOpen4: FIRST 1.16 -> LAST 1.22 (+4.6%) 
+jdk21 traditionalOpen8: FIRST 1.16 -> LAST 1.63 (+40.1%) 
+jdk21 traditionalSealed16: FIRST 1.17 -> LAST 1.18 (+0.6%) 
+jdk21 traditionalSealed32: FIRST 1.16 -> LAST 1.18 (+1.7%) 
+jdk21 traditionalSealed4: FIRST 1.17 -> LAST 1.18 (+0.7%) 
+jdk21 traditionalSealed8: FIRST 1.18 -> LAST 1.18 (+0.1%) 
+jdk21 virtualOpen16: FIRST 1.16 -> LAST 1.16 (-0.1%) 
+jdk21 virtualOpen32: FIRST 1.15 -> LAST 1.17 (+1.7%) 
+jdk21 virtualOpen4: FIRST 1.17 -> LAST 1.16 (-0.3%) 
+jdk21 virtualOpen8: FIRST 1.15 -> LAST 1.15 (+0.5%) 
+jdk21 virtualSealed16: FIRST 1.14 -> LAST 1.18 (+3.4%) 
+jdk21 virtualSealed32: FIRST 1.16 -> LAST 1.18 (+1.1%) 
+jdk21 virtualSealed4: FIRST 1.16 -> LAST 1.17 (+1.5%) 
+jdk21 virtualSealed8: FIRST 1.17 -> LAST 1.17 (+0.5%) 
+jdk21 visitorOpen16: FIRST 1.35 -> LAST 1.34 (-1.0%) 
+jdk21 visitorOpen32: FIRST 1.35 -> LAST 1.33 (-1.4%) 
+jdk21 visitorOpen4: FIRST 1.35 -> LAST 1.34 (-0.6%) 
+jdk21 visitorOpen8: FIRST 1.33 -> LAST 1.34 (+0.7%) 
+jdk21 visitorSealed16: FIRST 1.34 -> LAST 1.34 (-0.5%) 
+jdk21 visitorSealed32: FIRST 1.34 -> LAST 1.33 (-0.6%) 
+jdk21 visitorSealed4: FIRST 1.34 -> LAST 1.33 (-0.5%) 
+jdk21 visitorSealed8: FIRST 1.34 -> LAST 1.34 (-0.5%) 
+jdk25 instanceofPatternOpen16: FIRST 1.17 -> LAST 1.18 (+0.8%) 
+jdk25 instanceofPatternOpen32: FIRST 1.16 -> LAST 1.16 (-0.7%) 
+jdk25 instanceofPatternOpen4: FIRST 1.17 -> LAST 1.17 (+0.4%) 
+jdk25 instanceofPatternOpen8: FIRST 1.17 -> LAST 1.16 (-0.2%) 
+jdk25 instanceofPatternSealed16: FIRST 1.18 -> LAST 1.16 (-2.2%) 
+jdk25 instanceofPatternSealed32: FIRST 1.21 -> LAST 1.16 (-4.1%) 
+jdk25 instanceofPatternSealed4: FIRST 1.16 -> LAST 1.16 (-0.3%) 
+jdk25 instanceofPatternSealed8: FIRST 1.16 -> LAST 1.15 (-1.1%) 
+jdk25 switchOpen16: FIRST 1.17 -> LAST 1.16 (-1.0%) 
+jdk25 switchOpen32: FIRST 4.57 -> LAST 4.54 (-0.6%) 
+jdk25 switchOpen4: FIRST 1.16 -> LAST 1.17 (+1.1%) 
+jdk25 switchOpen8: FIRST 1.17 -> LAST 1.16 (-1.1%) 
+jdk25 switchSealed16: FIRST 1.17 -> LAST 1.15 (-2.0%) 
+jdk25 switchSealed32: FIRST 4.56 -> LAST 4.55 (-0.3%) 
+jdk25 switchSealed4: FIRST 1.17 -> LAST 1.15 (-1.6%) 
+jdk25 switchSealed8: FIRST 1.16 -> LAST 1.16 (+0.2%) 
+jdk25 traditionalOpen16: FIRST 1.18 -> LAST 1.18 (-0.7%) 
+jdk25 traditionalOpen32: FIRST 1.18 -> LAST 1.17 (-1.0%) 
+jdk25 traditionalOpen4: FIRST 1.16 -> LAST 1.16 (-0.2%) 
+jdk25 traditionalOpen8: FIRST 1.17 -> LAST 1.15 (-1.3%) 
+jdk25 traditionalSealed16: FIRST 1.15 -> LAST 1.17 (+1.8%) 
+jdk25 traditionalSealed32: FIRST 1.16 -> LAST 1.15 (-0.8%) 
+jdk25 traditionalSealed4: FIRST 1.16 -> LAST 1.16 (+0.2%) 
+jdk25 traditionalSealed8: FIRST 1.16 -> LAST 1.15 (-0.4%) 
+jdk25 virtualOpen16: FIRST 1.19 -> LAST 1.16 (-2.6%) 
+jdk25 virtualOpen32: FIRST 1.15 -> LAST 1.16 (+0.3%) 
+jdk25 virtualOpen4: FIRST 1.16 -> LAST 1.15 (-0.3%) 
+jdk25 virtualOpen8: FIRST 1.16 -> LAST 1.15 (-0.9%) 
+jdk25 virtualSealed16: FIRST 1.17 -> LAST 1.16 (-0.7%) 
+jdk25 virtualSealed32: FIRST 1.16 -> LAST 1.15 (-0.3%) 
+jdk25 virtualSealed4: FIRST 1.16 -> LAST 1.15 (-0.9%) 
+jdk25 virtualSealed8: FIRST 1.16 -> LAST 1.15 (-0.7%) 
+jdk25 visitorOpen16: FIRST 1.32 -> LAST 1.33 (+0.8%) 
+jdk25 visitorOpen32: FIRST 1.32 -> LAST 1.34 (+1.2%) 
+jdk25 visitorOpen4: FIRST 1.34 -> LAST 1.36 (+2.1%) 
+jdk25 visitorOpen8: FIRST 1.35 -> LAST 1.35 (+0.3%) 
+jdk25 visitorSealed16: FIRST 1.36 -> LAST 1.34 (-1.7%) 
+jdk25 visitorSealed32: FIRST 1.33 -> LAST 1.34 (+1.0%) 
+jdk25 visitorSealed4: FIRST 1.34 -> LAST 1.32 (-1.2%) 
+jdk25 visitorSealed8: FIRST 1.33 -> LAST 1.34 (+0.5%) 
+
+== fastest per cell (N,hit,null=0) ==
+jdk21 N=4 FIRST: switch/open 1.12 < virtual/sealed 1.16 < instanceofPattern/sealed 1.16 < traditional/open 1.16 < switch/sealed 1.17 < traditional/sealed 1.17 < virtual/open 1.17 < instanceofPattern/open 1.17 < visitor/sealed 1.34 < visitor/open 1.35
+jdk21 N=4 LAST: switch/open 1.12 < virtual/open 1.16 < virtual/sealed 1.17 < traditional/sealed 1.18 < switch/sealed 1.18 < instanceofPattern/sealed 1.18 < traditional/open 1.22 < instanceofPattern/open 1.22 < visitor/sealed 1.33 < visitor/open 1.34
+jdk21 N=4 MIDDLE: switch/open 1.12 < switch/sealed 1.12 < virtual/open 1.17 < virtual/sealed 1.17 < traditional/sealed 1.17 < instanceofPattern/open 1.18 < instanceofPattern/sealed 1.18 < traditional/open 1.19 < visitor/open 1.32 < visitor/sealed 1.34
+jdk21 N=4 UNIFORM: instanceofPattern/open 1.34 < traditional/open 1.36 < instanceofPattern/sealed 1.62 < traditional/sealed 1.65 < switch/sealed 2.64 < switch/open 2.83 < virtual/sealed 10.98 < virtual/open 11.27 < visitor/open 11.51 < visitor/sealed 11.74
+jdk21 N=8 FIRST: switch/open 1.12 < virtual/open 1.15 < traditional/open 1.16 < instanceofPattern/sealed 1.17 < switch/sealed 1.17 < virtual/sealed 1.17 < instanceofPattern/open 1.18 < traditional/sealed 1.18 < visitor/open 1.33 < visitor/sealed 1.34
+jdk21 N=8 LAST: switch/open 1.11 < switch/sealed 1.14 < virtual/open 1.15 < virtual/sealed 1.17 < instanceofPattern/sealed 1.18 < traditional/sealed 1.18 < visitor/sealed 1.34 < visitor/open 1.34 < traditional/open 1.63 < instanceofPattern/open 1.64
+jdk21 N=8 MIDDLE: switch/open 1.11 < switch/sealed 1.13 < instanceofPattern/sealed 1.17 < virtual/sealed 1.18 < virtual/open 1.18 < traditional/sealed 1.18 < visitor/open 1.32 < visitor/sealed 1.34 < instanceofPattern/open 1.37 < traditional/open 1.39
+jdk21 N=8 UNIFORM: traditional/open 2.19 < instanceofPattern/open 2.20 < instanceofPattern/sealed 2.27 < traditional/sealed 2.27 < switch/open 3.66 < switch/sealed 4.03 < virtual/sealed 12.28 < visitor/sealed 12.51 < visitor/open 12.51 < virtual/open 12.53
+jdk21 N=16 FIRST: switch/open 1.12 < virtual/sealed 1.14 < virtual/open 1.16 < switch/sealed 1.17 < traditional/open 1.17 < traditional/sealed 1.17 < instanceofPattern/open 1.18 < instanceofPattern/sealed 1.18 < visitor/sealed 1.34 < visitor/open 1.35
+jdk21 N=16 LAST: virtual/open 1.16 < switch/sealed 1.17 < switch/open 1.17 < virtual/sealed 1.18 < traditional/sealed 1.18 < instanceofPattern/sealed 1.20 < visitor/open 1.34 < visitor/sealed 1.34 < traditional/open 2.65 < instanceofPattern/open 2.67
+jdk21 N=16 MIDDLE: switch/open 1.12 < instanceofPattern/sealed 1.16 < traditional/sealed 1.17 < virtual/open 1.17 < virtual/sealed 1.18 < switch/sealed 1.20 < visitor/sealed 1.33 < visitor/open 1.34 < instanceofPattern/open 1.83 < traditional/open 1.84
+jdk21 N=16 UNIFORM: traditional/sealed 3.27 < instanceofPattern/sealed 3.34 < instanceofPattern/open 3.37 < traditional/open 3.42 < switch/sealed 5.39 < switch/open 5.50 < visitor/open 12.61 < virtual/sealed 12.69 < visitor/sealed 12.78 < virtual/open 12.96
+jdk21 N=32 FIRST: switch/open 1.12 < virtual/open 1.15 < switch/sealed 1.16 < traditional/sealed 1.16 < virtual/sealed 1.16 < instanceofPattern/sealed 1.17 < instanceofPattern/open 1.17 < traditional/open 1.20 < visitor/sealed 1.34 < visitor/open 1.35
+jdk21 N=32 LAST: switch/open 1.12 < virtual/open 1.17 < switch/sealed 1.17 < virtual/sealed 1.18 < instanceofPattern/sealed 1.18 < traditional/sealed 1.18 < visitor/open 1.33 < visitor/sealed 1.33 < traditional/open 4.84 < instanceofPattern/open 4.93
+jdk21 N=32 MIDDLE: switch/open 1.12 < instanceofPattern/sealed 1.17 < virtual/open 1.17 < virtual/sealed 1.17 < switch/sealed 1.17 < traditional/sealed 1.18 < visitor/sealed 1.33 < visitor/open 1.33 < traditional/open 2.87 < instanceofPattern/open 2.87
+jdk21 N=32 UNIFORM: traditional/sealed 7.14 < instanceofPattern/sealed 7.16 < traditional/open 7.34 < instanceofPattern/open 7.38 < switch/open 9.45 < switch/sealed 10.17 < virtual/open 12.83 < virtual/sealed 12.90 < visitor/sealed 13.16 < visitor/open 13.71
+jdk25 N=4 FIRST: traditional/sealed 1.16 < virtual/open 1.16 < virtual/sealed 1.16 < switch/open 1.16 < instanceofPattern/sealed 1.16 < traditional/open 1.16 < switch/sealed 1.17 < instanceofPattern/open 1.17 < visitor/sealed 1.34 < visitor/open 1.34
+jdk25 N=4 LAST: virtual/sealed 1.15 < switch/sealed 1.15 < virtual/open 1.15 < instanceofPattern/sealed 1.16 < traditional/sealed 1.16 < traditional/open 1.16 < switch/open 1.17 < instanceofPattern/open 1.17 < visitor/sealed 1.32 < visitor/open 1.36
+jdk25 N=4 MIDDLE: traditional/open 1.14 < virtual/sealed 1.15 < virtual/open 1.15 < traditional/sealed 1.15 < instanceofPattern/sealed 1.15 < switch/open 1.16 < instanceofPattern/open 1.16 < switch/sealed 1.16 < visitor/open 1.31 < visitor/sealed 1.32
+jdk25 N=4 UNIFORM: traditional/open 1.48 < instanceofPattern/open 1.51 < instanceofPattern/sealed 2.29 < traditional/sealed 2.58 < switch/open 2.88 < switch/sealed 3.48 < visitor/sealed 6.99 < virtual/open 9.33 < visitor/open 9.78 < virtual/sealed 11.46
+jdk25 N=8 FIRST: traditional/sealed 1.16 < virtual/sealed 1.16 < virtual/open 1.16 < switch/sealed 1.16 < instanceofPattern/sealed 1.16 < instanceofPattern/open 1.17 < traditional/open 1.17 < switch/open 1.17 < visitor/sealed 1.33 < visitor/open 1.35
+jdk25 N=8 LAST: virtual/sealed 1.15 < virtual/open 1.15 < instanceofPattern/sealed 1.15 < traditional/open 1.15 < traditional/sealed 1.15 < switch/open 1.16 < instanceofPattern/open 1.16 < switch/sealed 1.16 < visitor/sealed 1.34 < visitor/open 1.35
+jdk25 N=8 MIDDLE: traditional/open 1.14 < switch/sealed 1.15 < virtual/sealed 1.15 < virtual/open 1.15 < instanceofPattern/sealed 1.16 < traditional/sealed 1.16 < instanceofPattern/open 1.16 < switch/open 1.16 < visitor/open 1.30 < visitor/sealed 1.31
+jdk25 N=8 UNIFORM: traditional/open 2.07 < instanceofPattern/open 2.14 < traditional/sealed 2.98 < instanceofPattern/sealed 3.01 < switch/open 4.00 < switch/sealed 4.43 < virtual/sealed 11.89 < virtual/open 11.97 < visitor/open 12.69 < visitor/sealed 12.95
+jdk25 N=16 FIRST: traditional/sealed 1.15 < instanceofPattern/open 1.17 < switch/open 1.17 < virtual/sealed 1.17 < switch/sealed 1.17 < traditional/open 1.18 < instanceofPattern/sealed 1.18 < virtual/open 1.19 < visitor/open 1.32 < visitor/sealed 1.36
+jdk25 N=16 LAST: switch/sealed 1.15 < switch/open 1.16 < virtual/open 1.16 < instanceofPattern/sealed 1.16 < virtual/sealed 1.16 < traditional/sealed 1.17 < traditional/open 1.18 < instanceofPattern/open 1.18 < visitor/open 1.33 < visitor/sealed 1.34
+jdk25 N=16 MIDDLE: traditional/open 1.13 < virtual/open 1.15 < virtual/sealed 1.16 < traditional/sealed 1.16 < instanceofPattern/sealed 1.16 < switch/open 1.17 < switch/sealed 1.17 < instanceofPattern/open 1.17 < visitor/sealed 1.32 < visitor/open 1.33
+jdk25 N=16 UNIFORM: traditional/open 3.11 < instanceofPattern/open 3.23 < instanceofPattern/sealed 4.33 < traditional/sealed 4.38 < switch/open 5.14 < switch/sealed 6.77 < virtual/open 12.73 < virtual/sealed 12.94 < visitor/sealed 13.27 < visitor/open 13.37
+jdk25 N=32 FIRST: virtual/open 1.15 < virtual/sealed 1.16 < instanceofPattern/open 1.16 < traditional/sealed 1.16 < traditional/open 1.18 < instanceofPattern/sealed 1.21 < visitor/open 1.32 < visitor/sealed 1.33 < switch/sealed 4.56 < switch/open 4.57
+jdk25 N=32 LAST: virtual/sealed 1.15 < traditional/sealed 1.15 < instanceofPattern/open 1.16 < instanceofPattern/sealed 1.16 < virtual/open 1.16 < traditional/open 1.17 < visitor/sealed 1.34 < visitor/open 1.34 < switch/open 4.54 < switch/sealed 4.55
+jdk25 N=32 MIDDLE: traditional/open 1.13 < virtual/sealed 1.15 < traditional/sealed 1.15 < virtual/open 1.15 < instanceofPattern/sealed 1.16 < instanceofPattern/open 1.16 < visitor/sealed 1.32 < visitor/open 1.32 < switch/open 4.57 < switch/sealed 4.57
+jdk25 N=32 UNIFORM: traditional/open 6.77 < instanceofPattern/open 6.87 < instanceofPattern/sealed 9.23 < traditional/sealed 9.39 < switch/open 11.28 < virtual/sealed 13.10 < virtual/open 13.22 < switch/sealed 13.41 < visitor/open 13.65 < visitor/sealed 13.84
+
+== null effect (10% vs 0%, N=4/32 LAST/UNIFORM) ==
+jdk21 instanceofPatternOpen32 LAST: 0% 4.93 -> 10% 4.53 (-8.1%) d=-6.34
+jdk21 instanceofPatternOpen32 UNIFORM: 0% 7.38 -> 10% 6.85 (-7.2%) d=-2.59
+jdk21 instanceofPatternOpen4 LAST: 0% 1.22 -> 10% 1.24 (+1.0%) d=1.26
+jdk21 instanceofPatternOpen4 UNIFORM: 0% 1.34 -> 10% 1.66 (+23.9%) d=11.99
+jdk21 instanceofPatternSealed32 LAST: 0% 1.18 -> 10% 1.10 (-6.9%) d=-7.48
+jdk21 instanceofPatternSealed32 UNIFORM: 0% 7.16 -> 10% 6.58 (-8.1%) d=-7.86
+jdk21 instanceofPatternSealed4 LAST: 0% 1.18 -> 10% 1.10 (-7.2%) d=-13.14
+jdk21 instanceofPatternSealed4 UNIFORM: 0% 1.62 -> 10% 1.66 (+2.5%) d=4.94
+jdk21 switchOpen32 LAST: 0% 1.12 -> 10% 1.05 (-5.7%) d=-9.82
+jdk21 switchOpen32 UNIFORM: 0% 9.45 -> 10% 8.99 (-4.8%) d=-3.20
+jdk21 switchOpen4 LAST: 0% 1.12 -> 10% 1.05 (-5.9%) d=-7.43
+jdk21 switchOpen4 UNIFORM: 0% 2.83 -> 10% 2.85 (+0.8%) d=0.21
+jdk21 switchSealed32 LAST: 0% 1.17 -> 10% 1.05 (-10.5%) d=-8.94
+jdk21 switchSealed32 UNIFORM: 0% 10.17 -> 10% 9.36 (-7.9%) d=-6.49
+jdk21 switchSealed4 LAST: 0% 1.18 -> 10% 1.05 (-10.3%) d=-8.27
+jdk21 switchSealed4 UNIFORM: 0% 2.64 -> 10% 3.25 (+23.4%) d=4.28
+jdk21 traditionalOpen32 LAST: 0% 4.84 -> 10% 4.51 (-6.8%) d=-7.04
+jdk21 traditionalOpen32 UNIFORM: 0% 7.34 -> 10% 6.86 (-6.6%) d=-6.51
+jdk21 traditionalOpen4 LAST: 0% 1.22 -> 10% 1.22 (+0.6%) d=0.90
+jdk21 traditionalOpen4 UNIFORM: 0% 1.36 -> 10% 1.66 (+22.3%) d=22.52
+jdk21 traditionalSealed32 LAST: 0% 1.18 -> 10% 1.09 (-7.5%) d=-3.34
+jdk21 traditionalSealed32 UNIFORM: 0% 7.14 -> 10% 6.69 (-6.3%) d=-3.76
+jdk21 traditionalSealed4 LAST: 0% 1.18 -> 10% 1.08 (-8.3%) d=-18.55
+jdk21 traditionalSealed4 UNIFORM: 0% 1.65 -> 10% 1.67 (+1.4%) d=0.99
+jdk21 virtualOpen32 LAST: 0% 1.17 -> 10% 1.11 (-4.8%) d=-0.86
+jdk21 virtualOpen32 UNIFORM: 0% 12.83 -> 10% 11.25 (-12.3%) d=-12.08
+jdk21 virtualOpen4 LAST: 0% 1.16 -> 10% 1.08 (-7.5%) d=-4.41
+jdk21 virtualOpen4 UNIFORM: 0% 11.27 -> 10% 9.77 (-13.2%) d=-9.25
+jdk21 virtualSealed32 LAST: 0% 1.18 -> 10% 1.08 (-8.3%) d=-8.14
+jdk21 virtualSealed32 UNIFORM: 0% 12.90 -> 10% 11.67 (-9.5%) d=-5.07
+jdk21 virtualSealed4 LAST: 0% 1.17 -> 10% 1.09 (-7.4%) d=-8.07
+jdk21 virtualSealed4 UNIFORM: 0% 10.98 -> 10% 9.53 (-13.2%) d=-14.82
+jdk21 visitorOpen32 LAST: 0% 1.33 -> 10% 1.27 (-4.7%) d=-4.53
+jdk21 visitorOpen32 UNIFORM: 0% 13.71 -> 10% 11.92 (-13.1%) d=-10.98
+jdk21 visitorOpen4 LAST: 0% 1.34 -> 10% 1.28 (-4.6%) d=-5.19
+jdk21 visitorOpen4 UNIFORM: 0% 11.51 -> 10% 9.96 (-13.5%) d=-23.29
+jdk21 visitorSealed32 LAST: 0% 1.33 -> 10% 1.29 (-3.5%) d=-7.47
+jdk21 visitorSealed32 UNIFORM: 0% 13.16 -> 10% 11.69 (-11.1%) d=-9.19
+jdk21 visitorSealed4 LAST: 0% 1.33 -> 10% 1.29 (-3.6%) d=-5.25
+jdk21 visitorSealed4 UNIFORM: 0% 11.74 -> 10% 10.24 (-12.8%) d=-3.47
+jdk25 instanceofPatternOpen32 LAST: 0% 1.16 -> 10% 1.03 (-10.9%) d=-33.19
+jdk25 instanceofPatternOpen32 UNIFORM: 0% 6.87 -> 10% 6.91 (+0.7%) d=0.69
+jdk25 instanceofPatternOpen4 LAST: 0% 1.17 -> 10% 1.04 (-11.8%) d=-4.43
+jdk25 instanceofPatternOpen4 UNIFORM: 0% 1.51 -> 10% 1.87 (+23.6%) d=16.97
+jdk25 instanceofPatternSealed32 LAST: 0% 1.16 -> 10% 1.07 (-7.8%) d=-3.65
+jdk25 instanceofPatternSealed32 UNIFORM: 0% 9.23 -> 10% 8.01 (-13.3%) d=-18.07
+jdk25 instanceofPatternSealed4 LAST: 0% 1.16 -> 10% 1.06 (-8.7%) d=-9.02
+jdk25 instanceofPatternSealed4 UNIFORM: 0% 2.29 -> 10% 2.43 (+6.1%) d=7.39
+jdk25 switchOpen32 LAST: 0% 4.54 -> 10% 4.56 (+0.4%) d=0.75
+jdk25 switchOpen32 UNIFORM: 0% 11.28 -> 10% 10.54 (-6.6%) d=-8.70
+jdk25 switchOpen4 LAST: 0% 1.17 -> 10% 1.04 (-11.5%) d=-3.65
+jdk25 switchOpen4 UNIFORM: 0% 2.88 -> 10% 2.97 (+3.1%) d=5.56
+jdk25 switchSealed32 LAST: 0% 4.55 -> 10% 4.58 (+0.8%) d=1.38
+jdk25 switchSealed32 UNIFORM: 0% 13.41 -> 10% 12.62 (-5.9%) d=-5.95
+jdk25 switchSealed4 LAST: 0% 1.15 -> 10% 1.06 (-8.0%) d=-9.76
+jdk25 switchSealed4 UNIFORM: 0% 3.48 -> 10% 3.91 (+12.3%) d=3.42
+jdk25 traditionalOpen32 LAST: 0% 1.17 -> 10% 1.03 (-11.6%) d=-9.40
+jdk25 traditionalOpen32 UNIFORM: 0% 6.77 -> 10% 6.94 (+2.4%) d=2.13
+jdk25 traditionalOpen4 LAST: 0% 1.16 -> 10% 1.06 (-9.1%) d=-4.83
+jdk25 traditionalOpen4 UNIFORM: 0% 1.48 -> 10% 1.88 (+27.6%) d=29.73
+jdk25 traditionalSealed32 LAST: 0% 1.15 -> 10% 1.06 (-8.5%) d=-15.33
+jdk25 traditionalSealed32 UNIFORM: 0% 9.39 -> 10% 8.14 (-13.4%) d=-18.19
+jdk25 traditionalSealed4 LAST: 0% 1.16 -> 10% 1.06 (-8.8%) d=-5.67
+jdk25 traditionalSealed4 UNIFORM: 0% 2.58 -> 10% 2.44 (-5.2%) d=-7.10
+jdk25 virtualOpen32 LAST: 0% 1.16 -> 10% 1.05 (-9.0%) d=-5.76
+jdk25 virtualOpen32 UNIFORM: 0% 13.22 -> 10% 11.64 (-11.9%) d=-14.18
+jdk25 virtualOpen4 LAST: 0% 1.15 -> 10% 1.07 (-7.7%) d=-4.93
+jdk25 virtualOpen4 UNIFORM: 0% 9.33 -> 10% 10.15 (+8.8%) d=0.44
+jdk25 virtualSealed32 LAST: 0% 1.15 -> 10% 1.06 (-8.2%) d=-7.87
+jdk25 virtualSealed32 UNIFORM: 0% 13.10 -> 10% 11.99 (-8.5%) d=-5.90
+jdk25 virtualSealed4 LAST: 0% 1.15 -> 10% 1.06 (-8.1%) d=-17.45
+jdk25 virtualSealed4 UNIFORM: 0% 11.46 -> 10% 10.03 (-12.5%) d=-18.17
+jdk25 visitorOpen32 LAST: 0% 1.34 -> 10% 1.27 (-5.5%) d=-7.62
+jdk25 visitorOpen32 UNIFORM: 0% 13.65 -> 10% 12.31 (-9.8%) d=-4.13
+jdk25 visitorOpen4 LAST: 0% 1.36 -> 10% 1.33 (-2.4%) d=-0.35
+jdk25 visitorOpen4 UNIFORM: 0% 9.78 -> 10% 10.34 (+5.8%) d=0.33
+jdk25 visitorSealed32 LAST: 0% 1.34 -> 10% 1.27 (-5.2%) d=-3.24
+jdk25 visitorSealed32 UNIFORM: 0% 13.84 -> 10% 12.66 (-8.5%) d=-4.16
+jdk25 visitorSealed4 LAST: 0% 1.32 -> 10% 1.27 (-4.0%) d=-4.04
+jdk25 visitorSealed4 UNIFORM: 0% 6.99 -> 10% 10.43 (+49.2%) d=14.61
+
+== sealed vs open (same strategy/N/hit/null=0) ==
+jdk21 instanceofPattern N=16 FIRST: sealed 1.18 vs open 1.18 (+0.2%)
+jdk21 instanceofPattern N=16 LAST: sealed 1.20 vs open 2.67 (-55.1%)
+jdk21 instanceofPattern N=16 MIDDLE: sealed 1.16 vs open 1.83 (-36.6%)
+jdk21 instanceofPattern N=16 UNIFORM: sealed 3.34 vs open 3.37 (-0.6%)
+jdk21 instanceofPattern N=32 FIRST: sealed 1.17 vs open 1.17 (-0.1%)
+jdk21 instanceofPattern N=32 LAST: sealed 1.18 vs open 4.93 (-76.1%)
+jdk21 instanceofPattern N=32 MIDDLE: sealed 1.17 vs open 2.87 (-59.2%)
+jdk21 instanceofPattern N=32 UNIFORM: sealed 7.16 vs open 7.38 (-3.0%)
+jdk21 instanceofPattern N=4 FIRST: sealed 1.16 vs open 1.17 (-1.2%)
+jdk21 instanceofPattern N=4 LAST: sealed 1.18 vs open 1.22 (-3.4%)
+jdk21 instanceofPattern N=4 MIDDLE: sealed 1.18 vs open 1.18 (+0.1%)
+jdk21 instanceofPattern N=4 UNIFORM: sealed 1.62 vs open 1.34 (+20.8%)
+jdk21 instanceofPattern N=8 FIRST: sealed 1.17 vs open 1.18 (-1.1%)
+jdk21 instanceofPattern N=8 LAST: sealed 1.18 vs open 1.64 (-28.1%)
+jdk21 instanceofPattern N=8 MIDDLE: sealed 1.17 vs open 1.37 (-14.3%)
+jdk21 instanceofPattern N=8 UNIFORM: sealed 2.27 vs open 2.20 (+3.0%)
+jdk21 switch N=16 FIRST: sealed 1.17 vs open 1.12 (+4.1%)
+jdk21 switch N=16 LAST: sealed 1.17 vs open 1.17 (-0.4%)
+jdk21 switch N=16 MIDDLE: sealed 1.20 vs open 1.12 (+7.0%)
+jdk21 switch N=16 UNIFORM: sealed 5.39 vs open 5.50 (-1.9%)
+jdk21 switch N=32 FIRST: sealed 1.16 vs open 1.12 (+3.5%)
+jdk21 switch N=32 LAST: sealed 1.17 vs open 1.12 (+4.9%)
+jdk21 switch N=32 MIDDLE: sealed 1.17 vs open 1.12 (+4.6%)
+jdk21 switch N=32 UNIFORM: sealed 10.17 vs open 9.45 (+7.7%)
+jdk21 switch N=4 FIRST: sealed 1.17 vs open 1.12 (+4.6%)
+jdk21 switch N=4 LAST: sealed 1.18 vs open 1.12 (+5.3%)
+jdk21 switch N=4 MIDDLE: sealed 1.12 vs open 1.12 (+0.4%)
+jdk21 switch N=4 UNIFORM: sealed 2.64 vs open 2.83 (-6.7%)
+jdk21 switch N=8 FIRST: sealed 1.17 vs open 1.12 (+4.7%)
+jdk21 switch N=8 LAST: sealed 1.14 vs open 1.11 (+2.8%)
+jdk21 switch N=8 MIDDLE: sealed 1.13 vs open 1.11 (+1.1%)
+jdk21 switch N=8 UNIFORM: sealed 4.03 vs open 3.66 (+10.1%)
+jdk21 traditional N=16 FIRST: sealed 1.17 vs open 1.17 (+0.0%)
+jdk21 traditional N=16 LAST: sealed 1.18 vs open 2.65 (-55.6%)
+jdk21 traditional N=16 MIDDLE: sealed 1.17 vs open 1.84 (-36.4%)
+jdk21 traditional N=16 UNIFORM: sealed 3.27 vs open 3.42 (-4.3%)
+jdk21 traditional N=32 FIRST: sealed 1.16 vs open 1.20 (-2.9%)
+jdk21 traditional N=32 LAST: sealed 1.18 vs open 4.84 (-75.6%)
+jdk21 traditional N=32 MIDDLE: sealed 1.18 vs open 2.87 (-59.0%)
+jdk21 traditional N=32 UNIFORM: sealed 7.14 vs open 7.34 (-2.8%)
+jdk21 traditional N=4 FIRST: sealed 1.17 vs open 1.16 (+0.4%)
+jdk21 traditional N=4 LAST: sealed 1.18 vs open 1.22 (-3.4%)
+jdk21 traditional N=4 MIDDLE: sealed 1.17 vs open 1.19 (-1.0%)
+jdk21 traditional N=4 UNIFORM: sealed 1.65 vs open 1.36 (+21.1%)
+jdk21 traditional N=8 FIRST: sealed 1.18 vs open 1.16 (+1.6%)
+jdk21 traditional N=8 LAST: sealed 1.18 vs open 1.63 (-27.4%)
+jdk21 traditional N=8 MIDDLE: sealed 1.18 vs open 1.39 (-14.9%)
+jdk21 traditional N=8 UNIFORM: sealed 2.27 vs open 2.19 (+3.7%)
+jdk21 virtual N=16 FIRST: sealed 1.14 vs open 1.16 (-1.9%)
+jdk21 virtual N=16 LAST: sealed 1.18 vs open 1.16 (+1.5%)
+jdk21 virtual N=16 MIDDLE: sealed 1.18 vs open 1.17 (+0.1%)
+jdk21 virtual N=16 UNIFORM: sealed 12.69 vs open 12.96 (-2.0%)
+jdk21 virtual N=32 FIRST: sealed 1.16 vs open 1.15 (+1.2%)
+jdk21 virtual N=32 LAST: sealed 1.18 vs open 1.17 (+0.6%)
+jdk21 virtual N=32 MIDDLE: sealed 1.17 vs open 1.17 (+0.0%)
+jdk21 virtual N=32 UNIFORM: sealed 12.90 vs open 12.83 (+0.6%)
+jdk21 virtual N=4 FIRST: sealed 1.16 vs open 1.17 (-1.0%)
+jdk21 virtual N=4 LAST: sealed 1.17 vs open 1.16 (+0.7%)
+jdk21 virtual N=4 MIDDLE: sealed 1.17 vs open 1.17 (+0.6%)
+jdk21 virtual N=4 UNIFORM: sealed 10.98 vs open 11.27 (-2.6%)
+jdk21 virtual N=8 FIRST: sealed 1.17 vs open 1.15 (+2.0%)
+jdk21 virtual N=8 LAST: sealed 1.17 vs open 1.15 (+2.1%)
+jdk21 virtual N=8 MIDDLE: sealed 1.18 vs open 1.18 (-0.2%)
+jdk21 virtual N=8 UNIFORM: sealed 12.28 vs open 12.53 (-1.9%)
+jdk21 visitor N=16 FIRST: sealed 1.34 vs open 1.35 (-0.5%)
+jdk21 visitor N=16 LAST: sealed 1.34 vs open 1.34 (+0.1%)
+jdk21 visitor N=16 MIDDLE: sealed 1.33 vs open 1.34 (-0.5%)
+jdk21 visitor N=16 UNIFORM: sealed 12.78 vs open 12.61 (+1.4%)
+jdk21 visitor N=32 FIRST: sealed 1.34 vs open 1.35 (-0.6%)
+jdk21 visitor N=32 LAST: sealed 1.33 vs open 1.33 (+0.2%)
+jdk21 visitor N=32 MIDDLE: sealed 1.33 vs open 1.33 (-0.4%)
+jdk21 visitor N=32 UNIFORM: sealed 13.16 vs open 13.71 (-4.0%)
+jdk21 visitor N=4 FIRST: sealed 1.34 vs open 1.35 (-0.5%)
+jdk21 visitor N=4 LAST: sealed 1.33 vs open 1.34 (-0.5%)
+jdk21 visitor N=4 MIDDLE: sealed 1.34 vs open 1.32 (+1.6%)
+jdk21 visitor N=4 UNIFORM: sealed 11.74 vs open 11.51 (+2.0%)
+jdk21 visitor N=8 FIRST: sealed 1.34 vs open 1.33 (+0.8%)
+jdk21 visitor N=8 LAST: sealed 1.34 vs open 1.34 (-0.4%)
+jdk21 visitor N=8 MIDDLE: sealed 1.34 vs open 1.32 (+1.0%)
+jdk21 visitor N=8 UNIFORM: sealed 12.51 vs open 12.51 (-0.0%)
+jdk25 instanceofPattern N=16 FIRST: sealed 1.18 vs open 1.17 (+1.6%)
+jdk25 instanceofPattern N=16 LAST: sealed 1.16 vs open 1.18 (-1.5%)
+jdk25 instanceofPattern N=16 MIDDLE: sealed 1.16 vs open 1.17 (-0.9%)
+jdk25 instanceofPattern N=16 UNIFORM: sealed 4.33 vs open 3.23 (+34.3%)
+jdk25 instanceofPattern N=32 FIRST: sealed 1.21 vs open 1.16 (+3.6%)
+jdk25 instanceofPattern N=32 LAST: sealed 1.16 vs open 1.16 (+0.1%)
+jdk25 instanceofPattern N=32 MIDDLE: sealed 1.16 vs open 1.16 (-0.1%)
+jdk25 instanceofPattern N=32 UNIFORM: sealed 9.23 vs open 6.87 (+34.4%)
+jdk25 instanceofPattern N=4 FIRST: sealed 1.16 vs open 1.17 (-0.7%)
+jdk25 instanceofPattern N=4 LAST: sealed 1.16 vs open 1.17 (-1.4%)
+jdk25 instanceofPattern N=4 MIDDLE: sealed 1.15 vs open 1.16 (-0.3%)
+jdk25 instanceofPattern N=4 UNIFORM: sealed 2.29 vs open 1.51 (+51.3%)
+jdk25 instanceofPattern N=8 FIRST: sealed 1.16 vs open 1.17 (-0.1%)
+jdk25 instanceofPattern N=8 LAST: sealed 1.15 vs open 1.16 (-1.0%)
+jdk25 instanceofPattern N=8 MIDDLE: sealed 1.16 vs open 1.16 (-0.2%)
+jdk25 instanceofPattern N=8 UNIFORM: sealed 3.01 vs open 2.14 (+40.3%)
+jdk25 switch N=16 FIRST: sealed 1.17 vs open 1.17 (+0.5%)
+jdk25 switch N=16 LAST: sealed 1.15 vs open 1.16 (-0.5%)
+jdk25 switch N=16 MIDDLE: sealed 1.17 vs open 1.17 (+0.4%)
+jdk25 switch N=16 UNIFORM: sealed 6.77 vs open 5.14 (+31.7%)
+jdk25 switch N=32 FIRST: sealed 4.56 vs open 4.57 (-0.2%)
+jdk25 switch N=32 LAST: sealed 4.55 vs open 4.54 (+0.1%)
+jdk25 switch N=32 MIDDLE: sealed 4.57 vs open 4.57 (+0.1%)
+jdk25 switch N=32 UNIFORM: sealed 13.41 vs open 11.28 (+18.8%)
+jdk25 switch N=4 FIRST: sealed 1.17 vs open 1.16 (+0.5%)
+jdk25 switch N=4 LAST: sealed 1.15 vs open 1.17 (-2.2%)
+jdk25 switch N=4 MIDDLE: sealed 1.16 vs open 1.16 (+0.2%)
+jdk25 switch N=4 UNIFORM: sealed 3.48 vs open 2.88 (+20.9%)
+jdk25 switch N=8 FIRST: sealed 1.16 vs open 1.17 (-0.8%)
+jdk25 switch N=8 LAST: sealed 1.16 vs open 1.16 (+0.6%)
+jdk25 switch N=8 MIDDLE: sealed 1.15 vs open 1.16 (-1.1%)
+jdk25 switch N=8 UNIFORM: sealed 4.43 vs open 4.00 (+10.9%)
+jdk25 traditional N=16 FIRST: sealed 1.15 vs open 1.18 (-2.6%)
+jdk25 traditional N=16 LAST: sealed 1.17 vs open 1.18 (-0.1%)
+jdk25 traditional N=16 MIDDLE: sealed 1.16 vs open 1.13 (+2.6%)
+jdk25 traditional N=16 UNIFORM: sealed 4.38 vs open 3.11 (+40.6%)
+jdk25 traditional N=32 FIRST: sealed 1.16 vs open 1.18 (-1.4%)
+jdk25 traditional N=32 LAST: sealed 1.15 vs open 1.17 (-1.2%)
+jdk25 traditional N=32 MIDDLE: sealed 1.15 vs open 1.13 (+1.6%)
+jdk25 traditional N=32 UNIFORM: sealed 9.39 vs open 6.77 (+38.7%)
+jdk25 traditional N=4 FIRST: sealed 1.16 vs open 1.16 (-0.6%)
+jdk25 traditional N=4 LAST: sealed 1.16 vs open 1.16 (-0.1%)
+jdk25 traditional N=4 MIDDLE: sealed 1.15 vs open 1.14 (+0.9%)
+jdk25 traditional N=4 UNIFORM: sealed 2.58 vs open 1.48 (+74.5%)
+jdk25 traditional N=8 FIRST: sealed 1.16 vs open 1.17 (-0.8%)
+jdk25 traditional N=8 LAST: sealed 1.15 vs open 1.15 (+0.0%)
+jdk25 traditional N=8 MIDDLE: sealed 1.16 vs open 1.14 (+1.2%)
+jdk25 traditional N=8 UNIFORM: sealed 2.98 vs open 2.07 (+43.8%)
+jdk25 virtual N=16 FIRST: sealed 1.17 vs open 1.19 (-1.4%)
+jdk25 virtual N=16 LAST: sealed 1.16 vs open 1.16 (+0.5%)
+jdk25 virtual N=16 MIDDLE: sealed 1.16 vs open 1.15 (+0.8%)
+jdk25 virtual N=16 UNIFORM: sealed 12.94 vs open 12.73 (+1.6%)
+jdk25 virtual N=32 FIRST: sealed 1.16 vs open 1.15 (+0.1%)
+jdk25 virtual N=32 LAST: sealed 1.15 vs open 1.16 (-0.5%)
+jdk25 virtual N=32 MIDDLE: sealed 1.15 vs open 1.15 (-0.4%)
+jdk25 virtual N=32 UNIFORM: sealed 13.10 vs open 13.22 (-0.9%)
+jdk25 virtual N=4 FIRST: sealed 1.16 vs open 1.16 (+0.1%)
+jdk25 virtual N=4 LAST: sealed 1.15 vs open 1.15 (-0.5%)
+jdk25 virtual N=4 MIDDLE: sealed 1.15 vs open 1.15 (-0.3%)
+jdk25 virtual N=4 UNIFORM: sealed 11.46 vs open 9.33 (+22.8%)
+jdk25 virtual N=8 FIRST: sealed 1.16 vs open 1.16 (-0.4%)
+jdk25 virtual N=8 LAST: sealed 1.15 vs open 1.15 (-0.1%)
+jdk25 virtual N=8 MIDDLE: sealed 1.15 vs open 1.15 (-0.4%)
+jdk25 virtual N=8 UNIFORM: sealed 11.89 vs open 11.97 (-0.7%)
+jdk25 visitor N=16 FIRST: sealed 1.36 vs open 1.32 (+3.2%)
+jdk25 visitor N=16 LAST: sealed 1.34 vs open 1.33 (+0.6%)
+jdk25 visitor N=16 MIDDLE: sealed 1.32 vs open 1.33 (-0.2%)
+jdk25 visitor N=16 UNIFORM: sealed 13.27 vs open 13.37 (-0.7%)
+jdk25 visitor N=32 FIRST: sealed 1.33 vs open 1.32 (+0.1%)
+jdk25 visitor N=32 LAST: sealed 1.34 vs open 1.34 (-0.1%)
+jdk25 visitor N=32 MIDDLE: sealed 1.32 vs open 1.32 (-0.0%)
+jdk25 visitor N=32 UNIFORM: sealed 13.84 vs open 13.65 (+1.4%)
+jdk25 visitor N=4 FIRST: sealed 1.34 vs open 1.34 (-0.0%)
+jdk25 visitor N=4 LAST: sealed 1.32 vs open 1.36 (-3.2%)
+jdk25 visitor N=4 MIDDLE: sealed 1.32 vs open 1.31 (+0.8%)
+jdk25 visitor N=4 UNIFORM: sealed 6.99 vs open 9.78 (-28.5%)
+jdk25 visitor N=8 FIRST: sealed 1.33 vs open 1.35 (-1.3%)
+jdk25 visitor N=8 LAST: sealed 1.34 vs open 1.35 (-1.0%)
+jdk25 visitor N=8 MIDDLE: sealed 1.31 vs open 1.30 (+0.3%)
+jdk25 visitor N=8 UNIFORM: sealed 12.95 vs open 12.69 (+2.1%)
+
+== cross-JDK bands ==
+Counter({'large': 156, 'medium': 17, 'small': 17, 'negligible': 12})
+instanceofPatternOpen16 FIRST null=0: 21=1.176 25=1.166 ratio=0.992 d=-1.96 large
+instanceofPatternOpen16 LAST null=0: 21=2.672 25=1.176 ratio=0.440 d=-105.02 large
+instanceofPatternOpen16 MIDDLE null=0: 21=1.831 25=1.174 ratio=0.641 d=-27.86 large
+instanceofPatternOpen16 UNIFORM null=0: 21=3.366 25=3.226 ratio=0.958 d=-4.32 large
+instanceofPatternOpen32 FIRST null=0: 21=1.173 25=1.164 ratio=0.992 d=-1.64 large
+instanceofPatternOpen32 LAST null=0: 21=4.935 25=1.155 ratio=0.234 d=-61.55 large
+instanceofPatternOpen32 LAST null=10: 21=4.533 25=1.029 ratio=0.227 d=-215.75 large
+instanceofPatternOpen32 MIDDLE null=0: 21=2.872 25=1.160 ratio=0.404 d=-62.37 large
+instanceofPatternOpen32 UNIFORM null=0: 21=7.376 25=6.869 ratio=0.931 d=-2.92 large
+instanceofPatternOpen32 UNIFORM null=10: 21=6.848 25=6.914 ratio=1.010 d=0.53 medium
+instanceofPatternOpen4 LAST null=0: 21=1.225 25=1.175 ratio=0.959 d=-1.57 large
+instanceofPatternOpen4 LAST null=10: 21=1.237 25=1.036 ratio=0.838 d=-30.03 large
+instanceofPatternOpen4 MIDDLE null=0: 21=1.177 25=1.157 ratio=0.982 d=-1.15 large
+instanceofPatternOpen4 UNIFORM null=0: 21=1.342 25=1.513 ratio=1.127 d=5.69 large
+instanceofPatternOpen4 UNIFORM null=10: 21=1.662 25=1.869 ratio=1.125 d=13.11 large
+instanceofPatternOpen8 FIRST null=0: 21=1.179 25=1.165 ratio=0.988 d=-0.91 large
+instanceofPatternOpen8 LAST null=0: 21=1.638 25=1.163 ratio=0.710 d=-48.13 large
+instanceofPatternOpen8 MIDDLE null=0: 21=1.371 25=1.158 ratio=0.845 d=-10.87 large
+instanceofPatternOpen8 UNIFORM null=0: 21=2.202 25=2.143 ratio=0.973 d=-0.74 medium
+instanceofPatternSealed16 LAST null=0: 21=1.200 25=1.159 ratio=0.966 d=-1.73 large
+instanceofPatternSealed16 UNIFORM null=0: 21=3.345 25=4.333 ratio=1.295 d=16.23 large
+instanceofPatternSealed32 LAST null=0: 21=1.180 25=1.156 ratio=0.980 d=-2.22 large
+instanceofPatternSealed32 LAST null=10: 21=1.099 25=1.066 ratio=0.970 d=-1.34 large
+instanceofPatternSealed32 MIDDLE null=0: 21=1.171 25=1.159 ratio=0.990 d=-0.74 medium
+instanceofPatternSealed32 UNIFORM null=0: 21=7.156 25=9.234 ratio=1.290 d=26.05 large
+instanceofPatternSealed32 UNIFORM null=10: 21=6.578 25=8.011 ratio=1.218 d=23.78 large
+instanceofPatternSealed4 LAST null=0: 21=1.183 25=1.158 ratio=0.979 d=-3.52 large
+instanceofPatternSealed4 LAST null=10: 21=1.097 25=1.057 ratio=0.963 d=-3.68 large
+instanceofPatternSealed4 MIDDLE null=0: 21=1.179 25=1.153 ratio=0.978 d=-3.33 large
+instanceofPatternSealed4 UNIFORM null=0: 21=1.621 25=2.289 ratio=1.413 d=48.89 large
+instanceofPatternSealed4 UNIFORM null=10: 21=1.662 25=2.428 ratio=1.461 d=50.04 large
+instanceofPatternSealed8 LAST null=0: 21=1.178 25=1.152 ratio=0.978 d=-3.85 large
+instanceofPatternSealed8 MIDDLE null=0: 21=1.174 25=1.156 ratio=0.985 d=-3.00 large
+instanceofPatternSealed8 UNIFORM null=0: 21=2.267 25=3.006 ratio=1.326 d=35.82 large
+loadOnly UNIFORM null=0: 21=2.325 25=2.295 ratio=0.987 d=-0.72 medium
+loadOnly UNIFORM null=10: 21=2.514 25=2.342 ratio=0.932 d=-2.10 large
+switchOpen16 FIRST null=0: 21=1.122 25=1.168 ratio=1.041 d=6.15 large
+switchOpen16 LAST null=0: 21=1.170 25=1.157 ratio=0.989 d=-1.53 large
+switchOpen16 MIDDLE null=0: 21=1.122 25=1.168 ratio=1.041 d=3.13 large
+switchOpen16 UNIFORM null=0: 21=5.497 25=5.137 ratio=0.934 d=-3.11 large
+switchOpen32 FIRST null=0: 21=1.122 25=4.569 ratio=4.074 d=154.39 large
+switchOpen32 LAST null=0: 21=1.117 25=4.544 ratio=4.067 d=171.79 large
+switchOpen32 LAST null=10: 21=1.054 25=4.562 ratio=4.330 d=223.22 large
+switchOpen32 MIDDLE null=0: 21=1.123 25=4.566 ratio=4.066 d=382.74 large
+switchOpen32 UNIFORM null=0: 21=9.447 25=11.282 ratio=1.194 d=13.14 large
+switchOpen32 UNIFORM null=10: 21=8.990 25=10.541 ratio=1.173 d=17.19 large
+switchOpen4 FIRST null=0: 21=1.116 25=1.162 ratio=1.041 d=8.15 large
+switchOpen4 LAST null=0: 21=1.117 25=1.175 ratio=1.052 d=1.57 large
+switchOpen4 LAST null=10: 21=1.051 25=1.040 ratio=0.989 d=-1.27 large
+switchOpen4 MIDDLE null=0: 21=1.117 25=1.156 ratio=1.035 d=8.45 large
+switchOpen4 UNIFORM null=0: 21=2.827 25=2.880 ratio=1.019 d=0.57 medium
+switchOpen4 UNIFORM null=10: 21=2.849 25=2.970 ratio=1.042 d=2.40 large
+switchOpen8 FIRST null=0: 21=1.116 25=1.172 ratio=1.050 d=5.51 large
+switchOpen8 LAST null=0: 21=1.111 25=1.158 ratio=1.043 d=9.29 large
+switchOpen8 MIDDLE null=0: 21=1.115 25=1.158 ratio=1.039 d=4.91 large
+switchOpen8 UNIFORM null=0: 21=3.661 25=3.999 ratio=1.092 d=7.97 large
+switchSealed16 FIRST null=0: 21=1.168 25=1.175 ratio=1.005 d=0.86 large
+switchSealed16 LAST null=0: 21=1.166 25=1.151 ratio=0.987 d=-0.71 medium
+switchSealed16 MIDDLE null=0: 21=1.200 25=1.173 ratio=0.977 d=-0.85 large
+switchSealed16 UNIFORM null=0: 21=5.392 25=6.766 ratio=1.255 d=17.70 large
+switchSealed32 FIRST null=0: 21=1.160 25=4.561 ratio=3.930 d=163.72 large
+switchSealed32 LAST null=0: 21=1.172 25=4.548 ratio=3.881 d=152.49 large
+switchSealed32 LAST null=10: 21=1.049 25=4.585 ratio=4.372 d=178.07 large
+switchSealed32 MIDDLE null=0: 21=1.175 25=4.570 ratio=3.889 d=233.09 large
+switchSealed32 UNIFORM null=0: 21=10.172 25=13.407 ratio=1.318 d=39.88 large
+switchSealed32 UNIFORM null=10: 21=9.365 25=12.617 ratio=1.347 d=19.99 large
+switchSealed4 LAST null=0: 21=1.176 25=1.149 ratio=0.977 d=-3.00 large
+switchSealed4 MIDDLE null=0: 21=1.121 25=1.159 ratio=1.033 d=1.98 large
+switchSealed4 UNIFORM null=0: 21=2.636 25=3.481 ratio=1.320 d=4.69 large
+switchSealed4 UNIFORM null=10: 21=3.254 25=3.910 ratio=1.202 d=10.15 large
+switchSealed8 FIRST null=0: 21=1.169 25=1.163 ratio=0.995 d=-0.86 large
+switchSealed8 LAST null=0: 21=1.142 25=1.165 ratio=1.020 d=0.91 large
+switchSealed8 MIDDLE null=0: 21=1.127 25=1.145 ratio=1.016 d=1.63 large
+switchSealed8 UNIFORM null=0: 21=4.030 25=4.434 ratio=1.100 d=2.65 large
+traditionalOpen16 FIRST null=0: 21=1.170 25=1.184 ratio=1.012 d=0.60 medium
+traditionalOpen16 LAST null=0: 21=2.655 25=1.175 ratio=0.443 d=-138.72 large
+traditionalOpen16 MIDDLE null=0: 21=1.842 25=1.134 ratio=0.616 d=-35.15 large
+traditionalOpen16 UNIFORM null=0: 21=3.417 25=3.112 ratio=0.911 d=-5.99 large
+traditionalOpen32 LAST null=0: 21=4.837 25=1.168 ratio=0.241 d=-168.57 large
+traditionalOpen32 LAST null=10: 21=4.508 25=1.032 ratio=0.229 d=-79.35 large
+traditionalOpen32 MIDDLE null=0: 21=2.870 25=1.131 ratio=0.394 d=-72.67 large
+traditionalOpen32 UNIFORM null=0: 21=7.342 25=6.772 ratio=0.922 d=-7.26 large
+traditionalOpen32 UNIFORM null=10: 21=6.860 25=6.935 ratio=1.011 d=1.04 large
+traditionalOpen4 LAST null=0: 21=1.217 25=1.161 ratio=0.954 d=-5.10 large
+traditionalOpen4 LAST null=10: 21=1.224 25=1.055 ratio=0.862 d=-8.15 large
+traditionalOpen4 MIDDLE null=0: 21=1.185 25=1.141 ratio=0.962 d=-2.69 large
+traditionalOpen4 UNIFORM null=0: 21=1.359 25=1.476 ratio=1.086 d=8.00 large
+traditionalOpen4 UNIFORM null=10: 21=1.662 25=1.884 ratio=1.133 d=17.76 large
+traditionalOpen8 LAST null=0: 21=1.626 25=1.153 ratio=0.709 d=-22.67 large
+traditionalOpen8 MIDDLE null=0: 21=1.386 25=1.143 ratio=0.825 d=-12.38 large
+traditionalOpen8 UNIFORM null=0: 21=2.190 25=2.073 ratio=0.947 d=-3.18 large
+traditionalSealed16 MIDDLE null=0: 21=1.172 25=1.164 ratio=0.993 d=-1.54 large
+traditionalSealed16 UNIFORM null=0: 21=3.271 25=4.376 ratio=1.338 d=37.17 large
+traditionalSealed32 LAST null=0: 21=1.181 25=1.154 ratio=0.977 d=-2.72 large
+traditionalSealed32 LAST null=10: 21=1.093 25=1.056 ratio=0.966 d=-1.44 large
+traditionalSealed32 MIDDLE null=0: 21=1.175 25=1.149 ratio=0.978 d=-4.57 large
+traditionalSealed32 UNIFORM null=0: 21=7.135 25=9.392 ratio=1.316 d=33.21 large
+traditionalSealed32 UNIFORM null=10: 21=6.686 25=8.137 ratio=1.217 d=12.07 large
+traditionalSealed4 FIRST null=0: 21=1.167 25=1.157 ratio=0.991 d=-1.38 large
+traditionalSealed4 LAST null=0: 21=1.175 25=1.160 ratio=0.987 d=-0.87 large
+traditionalSealed4 LAST null=10: 21=1.078 25=1.057 ratio=0.981 d=-4.08 large
+traditionalSealed4 MIDDLE null=0: 21=1.174 25=1.151 ratio=0.981 d=-2.07 large
+traditionalSealed4 UNIFORM null=0: 21=1.646 25=2.575 ratio=1.565 d=36.12 large
+traditionalSealed4 UNIFORM null=10: 21=1.668 25=2.441 ratio=1.463 d=54.41 large
+traditionalSealed8 FIRST null=0: 21=1.180 25=1.158 ratio=0.982 d=-0.84 large
+traditionalSealed8 LAST null=0: 21=1.181 25=1.153 ratio=0.976 d=-1.86 large
+traditionalSealed8 MIDDLE null=0: 21=1.179 25=1.157 ratio=0.982 d=-1.37 large
+traditionalSealed8 UNIFORM null=0: 21=2.271 25=2.982 ratio=1.313 d=48.24 large
+virtualOpen16 FIRST null=0: 21=1.161 25=1.189 ratio=1.024 d=0.75 medium
+virtualOpen16 MIDDLE null=0: 21=1.174 25=1.151 ratio=0.981 d=-4.25 large
+virtualOpen16 UNIFORM null=0: 21=12.957 25=12.733 ratio=0.983 d=-2.38 large
+virtualOpen32 LAST null=10: 21=1.113 25=1.054 ratio=0.947 d=-0.95 large
+virtualOpen32 MIDDLE null=0: 21=1.174 25=1.154 ratio=0.983 d=-3.59 large
+virtualOpen32 UNIFORM null=0: 21=12.826 25=13.217 ratio=1.030 d=4.23 large
+virtualOpen32 UNIFORM null=10: 21=11.246 25=11.638 ratio=1.035 d=2.70 large
+virtualOpen4 FIRST null=0: 21=1.168 25=1.158 ratio=0.991 d=-0.91 large
+virtualOpen4 LAST null=10: 21=1.077 25=1.066 ratio=0.990 d=-1.10 large
+virtualOpen4 MIDDLE null=0: 21=1.167 25=1.149 ratio=0.984 d=-1.22 large
+virtualOpen4 UNIFORM null=0: 21=11.265 25=9.330 ratio=0.828 d=-1.03 large
+virtualOpen4 UNIFORM null=10: 21=9.775 25=10.149 ratio=1.038 d=2.47 large
+virtualOpen8 FIRST null=0: 21=1.146 25=1.162 ratio=1.015 d=1.16 large
+virtualOpen8 MIDDLE null=0: 21=1.178 25=1.153 ratio=0.979 d=-3.70 large
+virtualOpen8 UNIFORM null=0: 21=12.525 25=11.973 ratio=0.956 d=-2.53 large
+virtualSealed16 FIRST null=0: 21=1.139 25=1.172 ratio=1.029 d=0.98 large
+virtualSealed16 LAST null=0: 21=1.178 25=1.164 ratio=0.988 d=-0.70 medium
+virtualSealed16 MIDDLE null=0: 21=1.176 25=1.160 ratio=0.987 d=-2.52 large
+virtualSealed16 UNIFORM null=0: 21=12.692 25=12.939 ratio=1.020 d=3.04 large
+virtualSealed32 FIRST null=0: 21=1.163 25=1.156 ratio=0.994 d=-0.89 large
+virtualSealed32 LAST null=0: 21=1.176 25=1.153 ratio=0.981 d=-2.74 large
+virtualSealed32 LAST null=10: 21=1.078 25=1.058 ratio=0.981 d=-1.35 large
+virtualSealed32 MIDDLE null=0: 21=1.174 25=1.149 ratio=0.978 d=-2.68 large
+virtualSealed32 UNIFORM null=0: 21=12.900 25=13.095 ratio=1.015 d=1.01 large
+virtualSealed32 UNIFORM null=10: 21=11.672 25=11.988 ratio=1.027 d=1.32 large
+virtualSealed4 FIRST null=0: 21=1.156 25=1.159 ratio=1.003 d=0.52 medium
+virtualSealed4 LAST null=0: 21=1.173 25=1.148 ratio=0.979 d=-4.48 large
+virtualSealed4 LAST null=10: 21=1.086 25=1.055 ratio=0.972 d=-2.85 large
+virtualSealed4 MIDDLE null=0: 21=1.174 25=1.146 ratio=0.976 d=-4.84 large
+virtualSealed4 UNIFORM null=0: 21=10.976 25=11.462 ratio=1.044 d=7.80 large
+virtualSealed4 UNIFORM null=10: 21=9.528 25=10.034 ratio=1.053 d=4.65 large
+virtualSealed8 FIRST null=0: 21=1.169 25=1.158 ratio=0.991 d=-1.53 large
+virtualSealed8 LAST null=0: 21=1.175 25=1.150 ratio=0.979 d=-3.48 large
+virtualSealed8 MIDDLE null=0: 21=1.175 25=1.148 ratio=0.976 d=-5.76 large
+virtualSealed8 UNIFORM null=0: 21=12.283 25=11.887 ratio=0.968 d=-2.60 large
+visitorOpen16 FIRST null=0: 21=1.351 25=1.318 ratio=0.975 d=-3.67 large
+visitorOpen16 MIDDLE null=0: 21=1.340 25=1.325 ratio=0.989 d=-1.25 large
+visitorOpen16 UNIFORM null=0: 21=12.612 25=13.371 ratio=1.060 d=7.58 large
+visitorOpen32 FIRST null=0: 21=1.349 25=1.324 ratio=0.981 d=-0.94 large
+visitorOpen32 LAST null=0: 21=1.330 25=1.340 ratio=1.008 d=1.11 large
+visitorOpen32 MIDDLE null=0: 21=1.334 25=1.321 ratio=0.990 d=-0.61 medium
+visitorOpen32 UNIFORM null=10: 21=11.919 25=12.306 ratio=1.032 d=1.89 large
+visitorOpen4 FIRST null=0: 21=1.349 25=1.335 ratio=0.990 d=-0.74 medium
+visitorOpen4 LAST null=0: 21=1.341 25=1.363 ratio=1.016 d=0.97 large
+visitorOpen4 LAST null=10: 21=1.279 25=1.330 ratio=1.040 d=0.56 medium
+visitorOpen4 UNIFORM null=0: 21=11.515 25=9.778 ratio=0.849 d=-1.03 large
+visitorOpen4 UNIFORM null=10: 21=9.955 25=10.342 ratio=1.039 d=4.18 large
+visitorOpen8 FIRST null=0: 21=1.333 25=1.347 ratio=1.011 d=0.97 large
+visitorOpen8 MIDDLE null=0: 21=1.322 25=1.305 ratio=0.987 d=-1.61 large
+visitorOpen8 UNIFORM null=0: 21=12.515 25=12.687 ratio=1.014 d=1.71 large
+visitorSealed16 FIRST null=0: 21=1.344 25=1.360 ratio=1.011 d=0.64 medium
+visitorSealed16 MIDDLE null=0: 21=1.333 25=1.322 ratio=0.992 d=-0.98 large
+visitorSealed16 UNIFORM null=0: 21=12.782 25=13.274 ratio=1.038 d=3.72 large
+visitorSealed32 FIRST null=0: 21=1.340 25=1.326 ratio=0.989 d=-0.53 medium
+visitorSealed32 LAST null=10: 21=1.286 25=1.269 ratio=0.987 d=-2.10 large
+visitorSealed32 MIDDLE null=0: 21=1.329 25=1.321 ratio=0.994 d=-0.53 medium
+visitorSealed32 UNIFORM null=0: 21=13.161 25=13.835 ratio=1.051 d=2.66 large
+visitorSealed32 UNIFORM null=10: 21=11.694 25=12.661 ratio=1.083 d=4.81 large
+visitorSealed4 LAST null=0: 21=1.334 25=1.320 ratio=0.989 d=-1.01 large
+visitorSealed4 LAST null=10: 21=1.286 25=1.267 ratio=0.985 d=-2.98 large
+visitorSealed4 MIDDLE null=0: 21=1.339 25=1.317 ratio=0.984 d=-1.91 large
+visitorSealed4 UNIFORM null=0: 21=11.740 25=6.991 ratio=0.596 d=-15.28 large
+visitorSealed8 FIRST null=0: 21=1.344 25=1.330 ratio=0.990 d=-0.64 medium
+visitorSealed8 MIDDLE null=0: 21=1.335 25=1.309 ratio=0.980 d=-1.73 large
+visitorSealed8 UNIFORM null=0: 21=12.514 25=12.950 ratio=1.035 d=1.86 large

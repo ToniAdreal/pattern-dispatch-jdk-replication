@@ -1,0 +1,62 @@
+
+===== instanceofPatternOpen32_LAST jdk21 =====
+nmethod instanceofPatternOpen32: compiler=c1 level=3 size=22320 compile_id=617
+nmethod instanceofPatternOpen32: compiler=c2 level=4 size=3160 compile_id=624
+TypeSwitch tasks: 0
+task compile_id=617 level=3: branches=0 calls={} inlined={} inline_fails={}
+task compile_id=624 level=None: branches=32 calls={} inlined={} inline_fails={}
+method-table typeSwitch entries: 0
+LambdaForm method entries: 0
+
+===== instanceofPatternOpen32_LAST jdk25 =====
+nmethod instanceofPatternOpen32: compiler=c1 level=3 size=16544 compile_id=631
+nmethod instanceofPatternOpen32: compiler=c2 level=4 size=528 compile_id=638
+TypeSwitch tasks: 0
+task compile_id=631 level=3: branches=0 calls={} inlined={} inline_fails={}
+task compile_id=638 level=None: branches=32 calls={} inlined={} inline_fails={}
+method-table typeSwitch entries: 0
+LambdaForm method entries: 0
+
+===== switchSealed32_FIRST jdk21 =====
+nmethod switchSealed32: compiler=c1 level=3 size=87688 compile_id=725
+nmethod switchSealed32: compiler=c2 level=4 size=960 compile_id=743
+TypeSwitch tasks: 0
+task compile_id=725 level=3: branches=0 calls={'getMethodHandle': 98, 'invokeBasic': 70, 'getBytes': 34, 'invokeStatic': 32, 'linkToSpecial': 32, 'checkIndex': 2, 'linkToTargetMethod': 1, 'getReferenceAcquire': 1} inlined={} inline_fails={"don't inline by annotation": 64, 'callee is too large': 33, "callee's klass not linked yet": 1}
+task compile_id=743 level=None: branches=3 calls={'invokeBasic': 12, 'invoke': 8, 'linkToStatic': 6, 'checkIndex': 2, 'profileBoolean': 2, 'delegate': 2, 'linkToTargetMethod': 1, 'internalMemberName': 1} inlined={} inline_fails={}
+method-table typeSwitch entries: 0
+LambdaForm method entries: 0
+
+===== switchSealed32_FIRST jdk25 =====
+nmethod switchSealed32: compiler=c1 level=2 size=5000 compile_id=674
+nmethod switchSealed32: compiler=c2 level=4 size=592 compile_id=682
+nmethod TypeSwitch: compiler=c1 level=2 size=4280 bytes=473 compile_id=677
+nmethod TypeSwitch: compiler=c2 level=4 size=480 bytes=473 compile_id=683
+TypeSwitch tasks: 2
+  ts task compile_id=677 bytes=473 level=2
+  ts task compile_id=683 bytes=473 level=None
+task compile_id=674 level=2: branches=0 calls={'<init>': 1, 'newArray': 1, 'consume': 1, 'getClass': 1, 'length': 1} inlined={} inline_fails={'callee is too large': 1, "callee's klass not linked yet": 1}
+task compile_id=682 level=None: branches=0 calls={'<init>': 1, 'invokeBasic': 1, 'invokeStatic': 1, 'internalMemberName': 1, 'linkToStatic': 1, 'typeSwitch': 1} inlined={} inline_fails={'hot method too big': 1}
+method-table typeSwitch entries: 2
+LambdaForm method entries: 0
+
+===== switchSealed16_FIRST jdk21 =====
+nmethod switchSealed16: compiler=c1 level=3 size=47392 compile_id=670
+nmethod switchSealed16: compiler=c2 level=4 size=928 compile_id=689
+TypeSwitch tasks: 0
+task compile_id=670 level=3: branches=0 calls={'profileBoolean': 50, 'invoke': 35, 'returnType': 21, 'invokeBasic': 17, 'linkToSpecial': 16, 'linkToStatic': 2, 'linkToTargetMethod': 1, 'copyOf': 1} inlined={} inline_fails={"don't inline by annotation": 32, 'callee is too large': 17, "callee's klass not linked yet": 1}
+task compile_id=689 level=None: branches=3 calls={'invokeBasic': 12, 'invoke': 8, 'linkToStatic': 6, 'checkIndex': 2, 'profileBoolean': 2, 'delegate': 2, 'linkToTargetMethod': 1, 'internalMemberName': 1} inlined={} inline_fails={}
+method-table typeSwitch entries: 0
+LambdaForm method entries: 0
+
+===== switchSealed16_FIRST jdk25 =====
+nmethod switchSealed16: compiler=c1 level=3 size=6728 compile_id=612
+nmethod switchSealed16: compiler=c2 level=4 size=520 compile_id=620
+nmethod TypeSwitch: compiler=c1 level=3 size=5776 bytes=249 compile_id=615
+nmethod TypeSwitch: compiler=c2 level=4 size=480 bytes=249 compile_id=619
+TypeSwitch tasks: 2
+  ts task compile_id=615 bytes=249 level=3
+  ts task compile_id=619 bytes=249 level=None
+task compile_id=612 level=3: branches=0 calls={'ensureCapacityNewCoder': 1, 'hashCodeOfUnsigned': 1, 'consume': 1, 'getClass': 1, 'checkIndex': 1} inlined={} inline_fails={'callee is too large': 1, "callee's klass not linked yet": 1}
+task compile_id=620 level=None: branches=2 calls={'checkIndex': 2, 'ensureCapacityNewCoder': 1, 'invokeBasic': 1, 'invokeStatic': 1, 'max': 1, 'linkToStatic': 1, 'typeSwitch': 1} inlined={} inline_fails={}
+method-table typeSwitch entries: 2
+LambdaForm method entries: 0

@@ -1,0 +1,61 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "jot.bench.SuppBench.switchSealed16",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/home/instinct/sqj-work/tools/jdk25/bin/java",
+        "jvmArgs" : [
+            "-XX:+UnlockDiagnosticVMOptions",
+            "-XX:+PrintInlining",
+            "-XX:+PrintCompilation",
+            "-XX:+LogCompilation",
+            "-XX:LogFile=/home/instinct/sqj-work/handoff/jot/data/supplementary/mech/logcomp_switchSealed16_FIRST_jdk25.xml"
+        ],
+        "jdkVersion" : "25.0.5.1",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.5.1+2-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 3,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "hit" : "FIRST"
+        },
+        "primaryMetric" : {
+            "score" : 1.8249935007776361,
+            "scoreError" : 0.1896653402464979,
+            "scoreConfidence" : [
+                1.6353281605311383,
+                2.014658841024134
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1.8171825414861364,
+                "50.0" : 1.8210045137266464,
+                "90.0" : 1.8367934471201257,
+                "95.0" : 1.8367934471201257,
+                "99.0" : 1.8367934471201257,
+                "99.9" : 1.8367934471201257,
+                "99.99" : 1.8367934471201257,
+                "99.999" : 1.8367934471201257,
+                "99.9999" : 1.8367934471201257,
+                "100.0" : 1.8367934471201257
+            },
+            "scoreUnit" : "ns/op",
+            "rawData" : [
+                [
+                    1.8171825414861364,
+                    1.8367934471201257,
+                    1.8210045137266464
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

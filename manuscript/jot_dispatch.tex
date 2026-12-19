@@ -1,0 +1,446 @@
+\documentclass[lineno]{jot}
+\usepackage{alltt}
+\usepackage{url}
+\graphicspath{{../figures/}}
+
+\articletype{Research Article}
+\jotdetails{Manuscript prepared for the Journal of Object Technology. Replication package: \url{https://github.com/ToniAdreal/pattern-dispatch-jdk-replication}}
+\title{How Java Dispatches Patterns: A Preregistered Cross-JDK Measurement of Pattern-Matching, Virtual, and Visitor Dispatch on JDK 21 and JDK 25}
+\author[1]{Jiaxi Zhao}
+\affiliation[1]{Independent Researcher, Ningbo, China. ORCID: 0000-0001-6513-7604}
+\email{toniadreal11@gmail.com}
+\keywords{Java, Pattern Matching, Virtual Machines, Microbenchmarking, JIT Compilation, Empirical Software Engineering}
+
+\begin{document}
+
+\begin{abstract}
+Pattern matching is now the idiomatic way to dispatch on type in Java, and design documents describe its cost as roughly linear for \texttt{instanceof} chains and roughly constant for \texttt{switch}. We test those claims with a preregistered benchmark matrix of 404 configurations (202 per runtime) covering five dispatch strategies, branch counts from 4 to 32, four receiver distributions, sealed and open hierarchies, and two null shares, executed as identical javac-21 bytecode on Temurin JDK 21.0.13.1 and JDK 25.0.5.1. Three results stand out. First, the open \texttt{instanceof} chain at 32 branches improves from 4.935 to 1.155 ns/op between JDK 21 and JDK 25 and loses its hit-position gradient, consistent with C2 folding evidence in compilation logs (528-byte versus 3160-byte compiled bodies). Second, \texttt{switch} pattern matching at 32 branches regresses by a factor of about 3.93 on JDK 25; supplementary runs localize the step between 20 and 24 branches and tie it to the generated \texttt{typeSwitch} helper growing past HotSpot's frequent-inline size threshold (361 bytes at 24 branches against a 325-byte limit), after which inlining fails and the plateau reaches 4.44--4.50 ns/op. Third, monomorphic-to-polymorphic transitions dominate strategy choice: virtual dispatch degrades about eleven-fold under uniform receivers, while the traditional cast chain and the pattern chain are indistinguishable in all 80 paired cells. Dispatch cost in Java is therefore a property of the runtime version, branch count, and receiver profile jointly, not of the source construct alone. All data, analysis scripts, and figure sources are released in a replication package.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Java's pattern-matching features arrived in stages: \texttt{instanceof} patterns in JDK 16 \cite{ref3}, sealed classes in JDK 17 \cite{ref5}, record patterns and pattern matching for \texttt{switch} in JDK 21 \cite{ref9,ref10}. The design documents make performance claims that practitioners now repeat as folklore. JEP 441 states that a \texttt{switch} over patterns costs O(1) when the selector type is sealed and O(n) otherwise, and that an \texttt{instanceof} chain costs O(n) in the number of branches \cite{ref10}. These claims are about asymptotic shape, yet the questions engineers actually ask are concrete: at 32 branches, is a \texttt{switch} faster than a chain? Does sealing a hierarchy buy speed, or only exhaustiveness checking? Does the answer change between the two most deployed LTS-era runtimes, JDK 21 and JDK 25? And how much of the cost is the construct, and how much is the receiver profile the JIT happens to see?
+
+This paper answers those questions with a preregistered measurement study. We generated one bytecode artifact (javac 21, class-file version 65) implementing five dispatch strategies over synthetic type hierarchies, and executed it under JMH 1.37 \cite{ref13} on two Temurin HotSpot runtimes, JDK 21.0.13.1 and JDK 25.0.5.1, on a single isolated machine. The main matrix crosses strategy, hierarchy (sealed or open), branch count $N \in \{4,8,16,32\}$, receiver distribution (FIRST, MIDDLE, LAST, UNIFORM), and null share (0\% primary, 10\% secondary), for 404 measured configurations. A supplementary experiment, run after the main matrix exposed an anomaly, refines branch counts to $\{16,20,24,28,32\}$ for \texttt{switch} and collects compilation logs that identify the mechanism. Decision gates were fixed before measurement: a pairwise difference counts as interpretable only when it reaches 5\% relative difference, the 99\% confidence intervals are disjoint, and the absolute gap is at least 0.5 ns/op.
+
+Four research questions structure the study. RQ1 asks how dispatch cost scales with branch count for each strategy. RQ2 asks how the position of the matching branch and the polymorphism of the receiver stream affect cost. RQ3 asks which costs change between JDK 21 and JDK 25 when the bytecode is held constant, isolating runtime effects from compiler effects. RQ4 asks how hierarchy sealing and null receivers modify the answers.
+
+The headline findings revise the folklore in both directions. The O(n) chain claim fails on JDK 25 for open hierarchies: the 32-branch open chain's LAST cost falls from 4.935 ns/op on JDK 21 to 1.155 ns/op on JDK 25, and the FIRST-to-LAST gradient disappears, which is the signature of the JIT folding the chain under a monomorphic profile rather than walking it. The O(1) sealed-\texttt{switch} claim fails on JDK 25 at 32 branches in the opposite direction: cost rises about 3.93-fold relative to JDK 21, with a sharp threshold between 20 and 24 branches that compilation logs attribute to the generated \texttt{typeSwitch} helper outgrowing HotSpot's inlining budget. Meanwhile the largest effects in the matrix have nothing to do with syntax: moving from a single receiver type to a uniform mix multiplies virtual-dispatch cost about eleven-fold, and the pre-patterns idiom (a traditional cast chain) is measurably identical to the pattern chain in every one of 80 paired cells, because both compile to the same \texttt{instanceof}/\texttt{checkcast} sequence.
+
+Our contributions are: (1) a preregistered, gate-controlled comparison of five Java dispatch strategies across 404 configurations on two runtimes with identical bytecode; (2) a localization and mechanism analysis of a JDK 25 \texttt{switch} regression, including the branch-count threshold and the inline-size evidence from compilation logs; (3) evidence that open-chain cost on JDK 25 is profile-folded rather than linear, with compiled-code size corroboration; and (4) a public replication package containing frozen data, analysis scripts, benchmark sources, and figure generators. Section 2 reviews background and related work. Section 3 describes the method. Section 4 reports results by research question. Section 5 develops the mechanism analysis. Section 6 discusses implications, Section 7 threats to validity, and Section 8 concludes.
+
+\section{Background and Related Work}
+
+\subsection{Pattern matching in Java}
+
+Pattern matching for \texttt{instanceof} (JEP 394) removed the explicit cast after a type test \cite{ref3}. Sealed classes (JEP 409) let a type declare its complete set of permitted subtypes, which makes exhaustive \texttt{switch} possible without a \texttt{default} \cite{ref5}. Pattern matching for \texttt{switch} (JEP 441) generalized \texttt{switch} to type patterns with dominance checking and null handling \cite{ref10}, following three preview rounds \cite{ref4,ref6,ref7,ref8}. Records (JEP 359) and record patterns (JEP 440) complete the data-oriented programming story \cite{ref1,ref9}, switch expressions (JEP 361) unified the expression form \cite{ref2}, and unnamed patterns (JEP 443) and primitive-type patterns (JEP 455) continue the line \cite{ref11,ref12}. The performance narrative attached to this evolution is consistent across the JEPs: chains test sequentially, while \texttt{switch} delegates to an \texttt{invokedynamic} bootstrap (\texttt{typeSwitch}) that can, in principle, dispatch in constant time for sealed hierarchies. What the JEPs do not provide is measurement across runtime versions, branch counts in the dozens, and receiver profiles. That is the gap this study fills.
+
+Under the hood, the two constructs compile very differently, a fact our bytecode analysis confirms (Figure~\ref{fig:bytecode}). An \texttt{instanceof} chain, with or without pattern variables, becomes a linear sequence of \texttt{instanceof} and \texttt{checkcast} instructions. A pattern \texttt{switch} becomes a single \texttt{invokedynamic} call to a \texttt{typeSwitch} bootstrap that returns an index, followed by a \texttt{tableswitch} on that index. The bootstrap is where runtime versions can diverge: the JDK generates a hidden class whose \texttt{typeSwitch} method implements the matching logic, and the JIT decides whether that method inlines into the caller. Section 5 shows that this inlining decision, not the bootstrap algorithm's asymptotics, determines the observed cost at large branch counts on JDK 25.
+
+\subsection{Dispatch, inline caches, and JIT optimization}
+
+The strategies we compare sit on a long research lineage. Efficient dispatch for dynamically typed object-oriented languages was established by Deutsch and Schiffman \cite{ref21}, Chambers and Ungar's SELF work \cite{ref22,ref24,ref26,ref52}, and Kiczales and Rodriguez on PCL \cite{ref23}. Polymorphic inline caches \cite{ref25} and run-time type feedback \cite{ref27,ref28} explain why a call site that sees one receiver type is cheap and why megamorphic sites fall back to slower paths: the inline cache stops predicting and the dispatch becomes a lookup. Our UNIFORM condition is the pattern-matching analogue of a megamorphic site, and the eleven-fold virtual-dispatch cliff we observe is the classical result reproduced in a modern JVM. Studies of inlining heuristics and profile-guided optimization \cite{ref29,ref30,ref31} predict exactly the kind of threshold behavior we find for \texttt{switch}: once a helper method exceeds a size budget, the JIT declines to inline it and the cost structure changes discontinuously. Work on deoptimization and speculation \cite{ref32,ref33} likewise predicts that monomorphic chains can be folded aggressively when profiles justify it, which matches the JDK 25 open-chain behavior. Empirical studies of Java performance in the wild \cite{ref34,ref35} and of language-feature overheads \cite{ref36,ref37} motivate measuring features as deployed rather than as specified. Our contribution to this lineage is narrow and concrete: we map where, in branch-count space, two specific HotSpot versions change regime for the pattern-matching constructs, and we tie the \texttt{switch} regime change to a named, measurable cause in the compilation log.
+
+\subsection{How HotSpot compiles the constructs}
+
+Three compilation mechanisms mediate between the source constructs and the costs we measure. The first is subtype checking. Every \texttt{instanceof} and \texttt{checkcast} ultimately asks whether one class is a subtype of another; HotSpot answers with the fast subtype-checking scheme of Click and Rose, which encodes the class hierarchy in display arrays so that most checks are a load, an index, and a compare \cite{ref41}. A chain of $k$ failed tests therefore costs roughly $k$ such sequences when nothing else intervenes, which is the JDK 21 open-chain walk. The second mechanism is profile-guided specialization. HotSpot's tiered compilation \cite{ref43,ref45,ref48} collects receiver-type profiles at call sites and type-test sites, then compiles speculative code guarded by those profiles, with deoptimization as the fallback when speculation fails \cite{ref49}; the same specialization idea appears in language-implementation frameworks as instance inlining and object specialization \cite{ref50,ref51}. Receiver-class prediction \cite{ref28} and call-graph profiling \cite{ref44} are the classical forms of this idea; devirtualization \cite{ref39} and static class-hierarchy analysis \cite{ref31,ref32,ref33} are its static cousins. When a chain's site profile shows a single receiver type, the compiler may guard once and jump directly to the matching branch, which is the folding behavior we infer on JDK 25. The third mechanism is inlining under a size budget. Inlining virtual methods \cite{ref34} and ordinary callees alike is governed by heuristics that trade code growth against call overhead; HotSpot's frequent-inline budget (325 bytes by default) is one such cutoff, and the adaptive-optimization literature has long warned that such cutoffs create performance cliffs at arbitrary program sizes \cite{ref43,ref35}. Our switch threshold is that warning made concrete: the \texttt{typeSwitch} helper generated for a pattern \texttt{switch} is an ordinary method from the inliner's perspective, and its size grows linearly in the number of cases.
+
+The \texttt{typeSwitch} bootstrap itself deserves a sentence. Pattern \texttt{switch} compiles to an \texttt{invokedynamic} call site whose bootstrap method, \texttt{SwitchBootstraps.typeSwitch}, returns the index of the matching case; the returned index feeds a \texttt{tableswitch} (Figure~\ref{fig:bytecode}). The bootstrap is free to implement the matching as a decision tree in the tradition of pattern-match compilation \cite{ref53,ref57}, as a sequence of type tests, or as a generated hidden class, and different JDK versions have chosen differently: JDK 21 routes through a LambdaForm chain (combinator-style bytecode in the sense of Rose \cite{ref46}), while JDK 25 generates a hidden class whose \texttt{typeSwitch} method contains the test sequence directly. Because the call site is an \texttt{invokedynamic}, the JIT sees a method handle target and can inline through it when the target is small enough, subject to the same budget as any callee. Inline caching \cite{ref47}, indirect-branch prediction \cite{ref42}, and call-target prediction \cite{ref38} govern the virtual-dispatch side: a monomorphic interface call is predicted and cheap, a megamorphic one is not, which is the cliff of Figure~\ref{fig:cliff}. Escape analysis \cite{ref36,ref37} and call-graph construction \cite{ref40} matter at the margins (our receivers escape into pre-generated arrays by design, so no allocation is eliminated). Finally, the visitor strategy's cost structure follows from its double-dispatch essence \cite{ref61}: two virtual calls per dispatch, which is why its monomorphic floor (about 1.33 ns/op) sits above the other strategies' (about 1.15 ns/op) while its polymorphic cost is comparable to plain virtual dispatch. Sealed hierarchies connect to the older sealed-calls idea \cite{ref62} and to the expression-problem literature \cite{ref56,ref58,ref59}: sealing closes the type set, which is exactly the fact a compiler needs to collapse a chain, and exactly the fact whose runtime value our measurements delimit. Bytecode verification \cite{ref63} and type-checking theory \cite{ref60} bound what the compiler may assume, but the costs we measure are set by the JIT, not the verifier. Pattern matching in Java was itself the subject of early design research \cite{ref54} and of generic-programming treatments \cite{ref55}; the performance questions we ask are orthogonal to those expressiveness results and, to our knowledge, previously unmeasured across runtime versions.
+
+\subsection{Benchmarking methodology}
+
+Microbenchmarking JVM code is error-prone in well-documented ways. Georges et al. set the standard for statistically rigorous Java performance evaluation \cite{ref14}; Blackburn et al. catalogued the pitfalls of naive timing \cite{ref15}; Mytkowicz et al. showed that measurement bias can arise from environmental factors as mundane as link order \cite{ref16}; Kalibera and Jones gave a practical rigorous protocol \cite{ref17}; Barrett et al. demonstrated that warmup behavior is neither monotonic nor quickly stable \cite{ref18}; and Laaber et al. quantified cloud noise for microbenchmarks \cite{ref19}. The DaCapo suite \cite{ref20} represents the macro-benchmark tradition, which answers different questions from ours. Our protocol follows the rigorous line: JMH with two forks and five measurement iterations \cite{ref13}, CPU-pinned isolated execution, 99\% confidence intervals from iteration means, and a preregistered three-part interpretability gate (relative difference, interval separation, absolute floor) so that statistically significant but practically irrelevant nanosecond fractions are not reported as findings. We also report Cohen's $d$ but treat it cautiously: with iteration standard deviations near 0.01 ns/op, $d$ saturates into the hundreds for differences that are practically small, a point Figure~\ref{fig:effects} makes visually. Finally, following the bias literature \cite{ref16}, the supplementary experiment reversed the runtime execution order relative to the main matrix, so that any order artifact would have to survive reversal to explain the threshold.
+
+\subsection{Positioning}
+
+To our knowledge, no prior published study measures Java pattern-matching dispatch across branch counts, receiver profiles, hierarchy sealing, and two HotSpot versions with identical bytecode and a preregistered interpretability gate. Vendor guidance and JEP text assert asymptotic shapes; blog benchmarks typically report a single branch count on a single runtime. Our design deliberately separates three effects that informal benchmarks conflate: the construct (chain versus \texttt{switch} versus virtual versus visitor), the profile (monomorphic position versus uniform polymorphism), and the runtime version (JDK 21 versus JDK 25 on the same bytecode). The supplementary mechanism study then connects the largest runtime-version effect to compilation-log evidence. Where our evidence stops, we say so: we have no disassembly-level confirmation (no hsdis was available on either runtime), and the inline-size mechanism is log-supported rather than parameter-perturbation proven.
+
+\section{Method}
+
+\subsection{Design overview}
+
+Figure~\ref{fig:pipeline} summarizes the pipeline. Benchmark sources were generated programmatically, compiled once with javac 21 (class-file version 65), and executed unchanged on both runtimes, so every cross-JDK difference is a runtime effect (JIT compilation, bootstrap implementation, or runtime libraries), never a compiler effect. Figure~\ref{fig:design} shows the six code forms and the crossed factors. Five strategies are compared: the \texttt{instanceof} pattern chain, \texttt{switch} pattern matching, the traditional cast chain (type test plus explicit cast, the pre-JDK-16 idiom), virtual dispatch (an interface method implemented per type), and the visitor pattern (double dispatch through \texttt{accept}). Each strategy is generated over two hierarchies with identical shapes: an open hierarchy of unrelated classes and a sealed hierarchy whose permitted subtypes are declared. Branch counts are $N \in \{4, 8, 16, 32\}$; each type carries a constant field that the dispatch returns, so the measured operation is pure dispatch plus a field load.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig01.pdf}
+\caption{Measurement pipeline. One javac-21 bytecode artifact (class-file version 65) is benchmarked with JMH 1.37 on JDK 21 and JDK 25 under CPU-pinned isolation; frozen tables feed preregistered decision gates. Data: \texttt{data/env\_record.txt} and the raw JMH JSON files listed in the replication package.}
+\label{fig:pipeline}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig02.pdf}
+\caption{The six dispatch code forms (switch is generated in sealed and open variants) and the crossed experimental factors mapped to research questions. Design frozen in \texttt{EXPERIMENT\_CONTRACT.md}.}
+\label{fig:design}
+\end{figure*}
+
+Receiver streams are pre-generated arrays of 1024 elements cycled by an index cursor, in four distributions: FIRST (every receiver matches branch 1), MIDDLE (branch $N/2$), LAST (branch $N$), and UNIFORM (all $N$ types equally likely, seeded shuffle). Null share is 0\% in the primary matrix and 10\% in a secondary matrix at $N \in \{4,32\}$ for LAST and UNIFORM. The primary matrix has $5 \times 2 \times 4 \times 4 = 160$ cells per runtime; the secondary adds 40; a load-only control adds 2, for 202 configurations per runtime and 404 in total. Table~\ref{tab:design} lists the design.
+
+\begin{table*}[t]
+\centering
+\caption{Experimental design. Primary matrix: null share 0\%. Secondary matrix: null share 10\% at $N \in \{4,32\}$, LAST and UNIFORM only.}
+\label{tab:design}
+\begin{tabular}{lll}
+\toprule
+Factor & Levels & Notes \\
+\midrule
+Strategy & instanceof pattern, switch, traditional, virtual, visitor & identical return semantics \\
+Hierarchy & open, sealed & same shapes; sealed declares permits \\
+Branches $N$ & 4, 8, 16, 32 & supplementary: 16, 20, 24, 28, 32 (switch) \\
+Receiver distribution & FIRST, MIDDLE, LAST, UNIFORM & 1024-element pre-generated arrays \\
+Null share & 0\%, 10\% & 10\% only in secondary matrix \\
+Runtime & JDK 21.0.13.1, JDK 25.0.5.1 & same bytecode, Temurin HotSpot \\
+JMH configuration & 2 forks, 5 warmup, 5 measurement iterations & average-time mode, ns/op \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Execution environment and protocol}
+
+All runs executed on one machine (AMD Ryzen 7 4800H, WSL2 x86-64) under a systemd-isolated job pinned to CPUs 0--3 with a 6 GiB memory cap and a file lock serializing heavy runs, so no two benchmarks competed for cores. Each cell reports the mean of 10 iteration means (2 forks $\times$ 5 iterations) with a 99\% confidence interval ($t_{0.995,9} = 3.250$). The load-only control measures array load plus cursor arithmetic; it also contains a \texttt{getClass().hashCode()} call, so it is an upper bound on loop overhead rather than a pure floor, and we use it only as a sanity reference (2.325 ns/op on JDK 21, 2.329 ns/op on JDK 25 for the UNIFORM, null=0 cell), never as a subtraction baseline.
+
+Three gates were preregistered. A pairwise strategy difference is \emph{interpretable} when the relative mean difference is at least 5\%, the 99\% intervals are disjoint, and the absolute difference is at least 0.5 ns/op. Cross-JDK effects are reported as mean ratios with Cohen's $d$ bands. Equivalence claims require that no paired cell pass the interpretability gate. Of 1800 pairwise comparisons, 567 (31.5\%) pass the gate; the rest are reported as not interpretable, which is itself a finding about how much of the design space is flat.
+
+\subsection{Supplementary threshold and mechanism runs}
+
+The main matrix showed a \texttt{switch} regression at $N=32$ on JDK 25 with no effect at $N=16$. The supplementary experiment (same harness, same isolation, reversed runtime order) measures \texttt{switch} at $N \in \{16, 20, 24, 28, 32\}$ for FIRST and LAST on both hierarchies, and collects \texttt{-XX:+LogCompilation} output, \texttt{PrintCompilation} records, and \texttt{javap} disassembly of the generated \texttt{typeSwitch} helpers via \texttt{-XX:+UnlockDiagnosticVMOptions -XX:+PrintMethods} style extraction recorded in the replication package. Absolute means differ between the main and supplementary windows (the supplementary window ran at a different machine epoch; JDK 21 switch means sit near 1.8--1.95 ns/op there versus about 1.15 ns/op in the main window), so cross-window claims use within-window ratios only, and Figure~\ref{fig:switch} labels the two windows distinctly. This same-window discipline is applied throughout Section 5.
+
+\subsection{Workload generation details}
+
+Benchmark sources are generated by a Python script (\texttt{gen\_sources.py} in the replication package) that emits, for each hierarchy kind and branch count, a family of classes \texttt{O00}--\texttt{O31} (open) or \texttt{S00}--\texttt{S31} (sealed, with a \texttt{permits} clause), each carrying a distinct constant in a final field, plus one benchmark method per strategy. The dispatch methods have the following shapes (shown for the pattern chain and the switch; the others are analogous):
+
+\begin{alltt}
+\small
+int instanceofPatternOpen32() \{
+  Object x = nextOpen32();
+  if (x instanceof O00 t) return t.f;
+  if (x instanceof O01 t) return t.f;
+  // ... 30 further branches
+  if (x instanceof O31 t) return t.f;
+  return -1;
+\}
+
+int switchSealed32() \{
+  S32 x = nextSealed32();
+  return switch (x) \{
+    case S00 t -> t.f;
+    case S01 t -> t.f;
+    // ... 30 further cases
+    case S31 t -> t.f;
+  \};
+\}
+\end{alltt}
+
+The traditional chain replaces each pattern test with a plain type test and an explicit cast; virtual dispatch calls an interface method \texttt{op()} implemented per class to return the constant; the visitor calls \texttt{x.accept(v)} where \texttt{v} implements one \texttt{visit} overload per class. Receiver arrays are built once per benchmark class: FIRST fills the array with branch-1 instances, MIDDLE with branch-$N/2$, LAST with branch-$N$, and UNIFORM with a seeded shuffle containing each type equally often (1024 elements, so 32 instances per type at $N=32$). The null variants replace 10\% of positions with nulls at seeded positions. A cursor advances through the array with a mask operation, and the returned constant is consumed by JMH's blackhole-equivalent return handling in average-time mode, so the dispatch cannot be optimized away. Because every branch returns a distinct constant, a mis-dispatch would change the returned value; the harness checks the returned constants during warmup, and no cell produced a wrong value. Branch bodies are deliberately trivial (a field load) so that the measurement isolates dispatch; Section 7 discusses what this excludes.
+
+Two design choices deserve explicit justification. First, branch counts stop at 32 in the main matrix because the contract targeted the range where handwritten dispatch code plausibly lives; the supplementary matrix then probed 20, 24, and 28 to localize the switch step, and found it inside the original range. Second, MIDDLE is included even though FIRST and LAST bracket it, because a chain's cost at MIDDLE distinguishes a true per-branch walk (cost halfway between FIRST and LAST) from threshold effects (cost equal to one of the ends); the JDK 21 open chain at $N=32$ shows the walk signature (1.173, 2.872, 4.935), while the JDK 25 chain shows the folded signature (flat), and MIDDLE is what makes that distinction unambiguous in Figure~\ref{fig:gradient}.
+
+\subsection{Statistical analysis}
+
+Each cell contributes 10 iteration means (2 forks $\times$ 5 measurement iterations, each iteration itself an average over millions of invocations in JMH average-time mode). Cell summaries are the mean of iteration means with a 99\% $t$-interval ($t_{0.995,9} = 3.250$). We use 99\% rather than 95\% intervals because the matrix makes 1800 pairwise comparisons; the wider interval is one of three gate components and the preregistration fixed it before data collection, following the rigorous-evaluation protocol of Georges et al. \cite{ref14} and Kalibera and Jones \cite{ref17}. The interpretability gate requires all three of: relative mean difference at least 5\%, disjoint 99\% intervals, and absolute difference at least 0.5 ns/op. The absolute floor exists because iteration variance in this design is extremely small (within-cell SD typically about 0.01 ns/op), so pure significance testing would declare 0.05 ns/op differences ``real''; they are real but irrelevant, and the gate encodes that distinction. Cohen's $d$ is reported in \texttt{crossjdk.csv} for completeness but, as Figure~\ref{fig:effects} shows, it saturates and is not used for decisions. Cross-JDK ratios use cell means from the same window only; the supplementary window is never mixed with the main window in a single ratio. No outlier removal was performed: JMH iteration means were used as recorded, and the tight clustering in Figure~\ref{fig:iters} shows no cell required it. Warmup adequacy follows JMH defaults (5 warmup iterations of 1 second) plus two forks; Barrett et al. \cite{ref18} warn that warmup can be non-monotonic, but our effects of interest are factors of 2--4, two orders of magnitude above plausible warmup residue at these iteration counts, and the reversed-order supplementary window reproduced the threshold.
+
+Table~\ref{tab:repro} is a reproducibility checklist mapping each claim type to its frozen evidence.
+
+\begin{table}[t]
+\centering\small
+\caption{Reproducibility checklist: where each claim's evidence lives in the replication package.}
+\label{tab:repro}
+\begin{tabular}{ll}
+\toprule
+Claim type & Frozen evidence \\
+\midrule
+Cell means, CIs & \texttt{data/results\_long.csv} \\
+Pairwise gates & \texttt{data/comparisons.csv} \\
+Cross-JDK ratios & \texttt{data/crossjdk.csv} \\
+Threshold localization & \texttt{data/supplementary/*.json} \\
+Inline decisions & \texttt{data/supplementary/mech/} \\
+Bytecode forms & \texttt{data/javap\_dispatchbench.txt} \\
+Environment & \texttt{data/env\_record.txt} \\
+Figures & \texttt{figures/make\_figures.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data and reproducibility}
+
+Frozen artifacts are \texttt{data/results\_long.csv} (404 rows), \texttt{data/crossjdk.csv} (202 matched cross-JDK cells), \texttt{data/comparisons.csv} (1800 gated comparisons), the raw JMH JSON per runtime, and \texttt{data/supplementary/} for the threshold runs. Every figure in this paper is rendered by \texttt{figures/make\_figures.py} from those files; the script asserts the frozen headline numbers (404 configurations, the 4.935 to 1.155 ns/op open-chain endpoints, the 3.93 switch ratio, the 20--24 threshold, the 4.44--4.50 ns/op plateau, and 80/80 traditional--pattern equivalence) before drawing. Figure captions name their source file and filter. The replication package mirrors this structure and is described in the data-availability statement.
+
+\section{Results}
+
+Table~\ref{tab:keycells} collects the $N=32$ cells that anchor most of the discussion. Three regimes are visible at a glance: monomorphic cells cluster near 1.15--1.35 ns/op for every strategy on both runtimes; polymorphic (UNIFORM) cells cluster near 7--14 ns/op; and two cells break the pattern in opposite directions on JDK 25 (open-chain LAST collapses to the monomorphic cluster, switch monomorphic cells jump to about 4.5 ns/op).
+
+\begin{table*}[t]
+\centering
+\caption{Mean cost (ns/op) at $N=32$, null share 0\%, by strategy, hierarchy, receiver distribution, and runtime. Source: \texttt{data/results\_long.csv}, filter $N=32$, nullPct=0.}
+\label{tab:keycells}
+\begin{tabular}{llccc ccc}
+\toprule
+& & \multicolumn{3}{c}{JDK 21} & \multicolumn{3}{c}{JDK 25} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Strategy & Hierarchy & FIRST & LAST & UNIFORM & FIRST & LAST & UNIFORM \\
+\midrule
+instanceof pattern & open & 1.173 & 4.935 & 7.376 & 1.164 & 1.155 & 6.869 \\
+instanceof pattern & sealed & 1.172 & 1.180 & 7.156 & 1.206 & 1.156 & 9.235 \\
+switch & open & 1.121 & 1.117 & 9.447 & 4.569 & 4.544 & 11.282 \\
+switch & sealed & 1.160 & 1.172 & 10.172 & 4.561 & 4.548 & 13.407 \\
+traditional & open & 1.197 & 4.837 & 7.342 & 1.180 & 1.168 & 6.772 \\
+traditional & sealed & 1.162 & 1.181 & 7.135 & 1.164 & 1.154 & 9.392 \\
+virtual & open & 1.149 & 1.169 & 12.826 & 1.155 & 1.158 & 13.217 \\
+virtual & sealed & 1.163 & 1.176 & 12.900 & 1.156 & 1.153 & 13.095 \\
+visitor & open & 1.349 & 1.330 & 13.714 & 1.324 & 1.340 & 13.650 \\
+visitor & sealed & 1.340 & 1.333 & 13.161 & 1.326 & 1.339 & 13.835 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ1: Scaling with branch count}
+
+On JDK 21, monomorphic costs are nearly independent of $N$ for every strategy except the open chain. Sealed \texttt{switch} FIRST moves from 1.159 ns/op at $N=4$ to 1.160 at $N=32$; virtual dispatch is flat at about 1.15; the visitor sits slightly higher (about 1.33--1.35) because of its extra interface call. The open \texttt{instanceof} chain is the exception: at LAST its cost grows with $N$ (1.17, 1.35, 2.37, 4.94 ns/op at $N = 4, 8, 16, 32$), the textbook O(n) walk, because an open hierarchy gives the JIT no exhaustiveness fact to exploit and the monomorphic profile still pays for each failed test on the path to the last branch. The sealed chain, by contrast, is position-immune on JDK 21 (1.172, 1.171, 1.180 ns/op at FIRST, MIDDLE, LAST for $N=32$; Figure~\ref{fig:position}): with a sealed hierarchy the JIT can prove the receiver's type set is closed and collapses the chain. Sealing therefore buys real speed for chains on JDK 21, but only under monomorphic profiles; under UNIFORM the sealed chain (7.156) and open chain (7.376) converge, an interaction we return to in Section 4.5.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig03.pdf}
+\caption{JDK 21 \texttt{instanceof} pattern chains by hit position, $N \in \{16, 32\}$. The sealed chain is position-immune; the open chain pays per skipped branch. Error bars: 99\% CI. Source: \texttt{data/results\_long.csv}, strategy=instanceofPattern, nullPct=0.}
+\label{fig:position}
+\end{figure}
+
+\subsection{RQ2: Hit position and receiver polymorphism}
+
+Figure~\ref{fig:gradient} shows the open chain at $N=32$ on both runtimes. On JDK 21 the FIRST-to-LAST gradient is steep (1.173 to 4.935 ns/op, Cohen's $d = -61.6$ for the cross-JDK LAST contrast). On JDK 25 the gradient is gone: 1.164, 1.160, 1.155 ns/op. The traditional chain traces the same curves on both runtimes, foreshadowing the equivalence result of Section 4.4. The disappearance of the gradient, rather than a uniform speedup, is the signature of profile-based folding: under a monomorphic LAST profile, C2 can specialize the chain to the observed receiver type and the unobserved branches cost nothing. Section 5.3 corroborates this with compiled-code sizes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig04.pdf}
+\caption{Open chain at $N=32$: the JDK 21 position gradient (1.173 to 4.935 ns/op) vanishes on JDK 25 (flat at about 1.16 ns/op). Traditional and pattern chains coincide. Source: \texttt{data/results\_long.csv}, hierarchy=open, $N=32$, nullPct=0.}
+\label{fig:gradient}
+\end{figure}
+
+Polymorphism is the dominant cost factor in the whole matrix. Figures~\ref{fig:uniform21} and \ref{fig:uniformboth} plot UNIFORM scaling; Figure~\ref{fig:cliff} contrasts FIRST and UNIFORM at $N=32$ on JDK 21. Virtual dispatch rises from 1.149 to 12.826 ns/op (about $11.2\times$), the visitor from 1.349 to 13.714 ($10.2\times$), sealed \texttt{switch} from 1.160 to 10.172 ($8.8\times$), and the chains from about 1.17 to about 7.2--7.4 ($6.1$--$6.3\times$). Two consequences follow. First, strategy rankings invert between profiles: monomorphically, everything is within 0.2 ns/op; polymorphically, chains are the cheapest dispatch at $N=32$ and virtual/visitor the most expensive, because chains degrade into a predictable sequence of type tests while megamorphic virtual dispatch pays full lookup costs \cite{ref25,ref27}. Second, any benchmark that reports a single receiver profile is reporting a point in a space whose main axis it has not measured.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig06.pdf}
+\caption{UNIFORM (polymorphic) scaling on JDK 21, log scale. All strategies degrade with $N$; chains degrade least. Source: \texttt{data/results\_long.csv}, hit=UNIFORM, nullPct=0, jdk=jdk21.}
+\label{fig:uniform21}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig07.pdf}
+\caption{UNIFORM scaling on both runtimes. The polymorphic regime is broadly runtime-invariant; the JDK 25 switch penalty visible monomorphically is largely absorbed here. Source: \texttt{data/results\_long.csv}, hit=UNIFORM, nullPct=0.}
+\label{fig:uniformboth}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig08.pdf}
+\caption{The monomorphic-to-polymorphic cliff at $N=32$ on JDK 21. Labels give the UNIFORM/FIRST ratio. Source: \texttt{data/results\_long.csv}, $N=32$, nullPct=0, jdk=jdk21.}
+\label{fig:cliff}
+\end{figure}
+
+\subsection{RQ3: What changes between JDK 21 and JDK 25}
+
+Figure~\ref{fig:ratios} plots all 202 matched cross-JDK ratios. Most cells sit near 1.0: 156 of 202 are in the large effect-size band by Cohen's $d$ (an artifact of tiny iteration variance; see Section 4.6), but only 19 cells improve by more than 10\% and 30 regress by more than 10\%. The structure is concentrated in two clusters. The improvement cluster is the monomorphic open chain (and its traditional twin) at $N=32$: ratios 0.234 (LAST), 0.44 (MIDDLE), with $N=16$ LAST at 0.55. The regression cluster is \texttt{switch} at $N=32$: monomorphic ratios 3.93 (sealed FIRST), 4.08 (open FIRST), 3.88 (sealed LAST), 4.07 (open LAST), while UNIFORM ratios are far smaller (1.32 sealed, 1.19 open) because the polymorphic cost dominates the inline penalty. Virtual dispatch and visitor cells are runtime-invariant within a few percent everywhere. In short, upgrading the runtime changes exactly the two constructs whose implementations the JDK team reworked between releases: chain folding improved, and the \texttt{typeSwitch} generation crossed an inlining threshold. Figure~\ref{fig:switch} localizes the switch effect in branch-count space.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig11.pdf}
+\caption{Cross-JDK mean ratios (JDK 25 / JDK 21) for all 202 matched cells, grouped by strategy. Improvements concentrate in monomorphic open chains at $N=32$; regressions concentrate in \texttt{switch} at $N=32$. Source: \texttt{data/crossjdk.csv}.}
+\label{fig:ratios}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig05.pdf}
+\caption{(a) Switch JDK 25/JDK 21 ratio by branch count (LAST, null=0). Filled markers: main matrix ($N \in \{4,8,16,32\}$); open markers and dashed lines: supplementary window ($N \in \{20,24,28\}$, anchors at 16 and 32). The threshold band 20--24 is shaded. (b) Same-window absolute means in the supplementary window; JDK 25 jumps to a 4.44--4.50 ns/op plateau from $N=24$. Sources: \texttt{data/results\_long.csv} and \texttt{data/supplementary/jmh\_jdk21\_threshold.json}, \texttt{jmh\_jdk25\_threshold.json}. Ratios are within-window only.}
+\label{fig:switch}
+\end{figure*}
+
+The supplementary runs pin the switch step between $N=20$ and $N=24$ in all four hierarchy-by-position cells: within-window ratios at $N=20$ are 0.98--1.04, at $N=24$ they are 2.28--2.50 (the ratio is smaller than the main matrix's 3.93 because the supplementary window's JDK 21 baseline is higher; the JDK 25 plateau values agree across windows at 4.44--4.50 versus 4.54--4.57 ns/op, a 1.4--1.8\% window difference). At $N=16$ both windows agree there is no effect. The regression is therefore a threshold phenomenon in branch count, not a gradual scaling change, and it affects sealed and open \texttt{switch} alike.
+
+\subsection{Equivalence of pattern and traditional chains}
+
+Across all 80 paired cells (both runtimes, both hierarchies, $N \in \{4,8,16,32\}$, all four distributions, plus the null=10\% secondary cells), the traditional cast chain and the \texttt{instanceof} pattern chain never pass the interpretability gate against each other: 0 of 80 pairs are interpretable, and the largest absolute mean difference is 0.10 ns/op (JDK 21, open, $N=32$, LAST: 4.837 versus 4.935). Figure~\ref{fig:equiv} shows the paired means on the identity line for both runtimes. The explanation is mechanical: both source forms compile to the same \texttt{instanceof}/\texttt{checkcast} sequence (Figure~\ref{fig:bytecode}), so pattern variables are a compile-time convenience with zero runtime cost or benefit in this design. This is a useful null result for migration decisions: rewriting cast chains as pattern chains is performance-neutral; any observed difference in production code must come from changed branch structure, not from the pattern syntax.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig09.pdf}
+\caption{Traditional chain versus pattern chain paired means (40 cells per runtime: 2 hierarchies $\times$ 4 branch counts $\times$ 4 distributions, plus secondary null cells). All points lie on the identity line; 0 of 80 pairs pass the interpretability gate. Source: \texttt{data/results\_long.csv}.}
+\label{fig:equiv}
+\end{figure*}
+
+\subsection{RQ4: Sealing and nulls}
+
+Figure~\ref{fig:sealed} maps the sealed-minus-open difference. Sealing helps exactly one construct under exactly one profile: chains under monomorphic receivers on JDK 21, where it removes the position gradient (at $N=32$ LAST, sealed 1.180 versus open 4.935 ns/op, a 76\% reduction). Under UNIFORM receivers the sealed advantage disappears on JDK 21 (7.156 versus 7.376) and inverts on JDK 25 (9.235 versus 6.869), where the sealed chain's UNIFORM cost is the single largest chain regression in the matrix. For \texttt{switch}, sealing changes almost nothing on either runtime (JDK 21 $N=32$ FIRST: sealed 1.160, open 1.121; JDK 25: 4.561 versus 4.569), contradicting the expectation that sealed \texttt{switch} is the fast path: in this design the \texttt{typeSwitch} bootstrap does the same work either way, and exhaustiveness is a compile-time property, not a runtime accelerator. For virtual dispatch and visitor, hierarchy is irrelevant by construction and the data agree (differences below 1\%).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig10.pdf}
+\caption{Sealed-minus-open relative difference (\%) by strategy, branch count, and distribution, per runtime. Sealing helps only monomorphic chains on JDK 21; it hurts the JDK 25 polymorphic chain. Source: \texttt{data/results\_long.csv}, nullPct=0.}
+\label{fig:sealed}
+\end{figure*}
+
+Null receivers (10\% share) produce small, mixed effects (Figure~\ref{fig:nulls}). The JDK 21 open chain at $N=32$ LAST improves from 4.935 to 4.533 ns/op ($-8\%$), because nulls fail the first test and short-circuit the walk; sealed \texttt{switch} UNIFORM improves from 10.172 to 9.365 ($-8\%$) on JDK 21, while several small-$N$ cells worsen by up to about 20\% from a low base. No null effect passes the interpretability gate against its null=0 counterpart at $N=32$ except through the chain short-circuit, and none changes any strategy ranking. We conclude null handling is a correctness concern for pattern \texttt{switch} (it throws on null selectors by default), not a performance factor at a 10\% share.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig12.pdf}
+\caption{Null-share effect at UNIFORM for representative strategies ($N \in \{4,32\}$). Labels give the percentage change from 0\% to 10\% nulls. Source: \texttt{data/results\_long.csv}, hit=UNIFORM, nullPct $\in \{0,10\}$.}
+\label{fig:nulls}
+\end{figure*}
+
+\subsection{Statistical texture: iterations, effect sizes, and gates}
+
+Figure~\ref{fig:iters} shows iteration-level data for the three decisive cells. The 10 iteration means per cell are tightly clustered (typical within-cell SD about 0.01 ns/op), so the 99\% intervals are narrow and the headline contrasts are separated by orders of magnitude more than the interval widths. This tightness has a side effect visible in Figure~\ref{fig:effects}: Cohen's $d$ explodes (values beyond $\pm 50$ are common; the open-chain LAST contrast reaches $d = -61.6$) because the denominator is tiny. We therefore base interpretability on the preregistered triple gate rather than on $d$ alone. Figure~\ref{fig:gates} maps the gate outcomes for JDK 21: interpretable differences concentrate in UNIFORM columns and at $N \in \{16,32\}$ monomorphic chain contrasts, while the $N=4$ and $N=8$ monomorphic region is almost entirely flat. Of 1800 comparisons, 567 pass the gate. The flat region is the quantitative version of a practical truth: below about 16 branches with a stable receiver type, dispatch strategy choice is performance-irrelevant on this hardware.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig13.pdf}
+\caption{Iteration-level means (10 per cell) with cell means and 99\% CIs for the three decisive contrasts. Separation dwarfs interval width. Source: \texttt{data/jmh\_jdk21\_primary.json}, \texttt{data/jmh\_jdk25\_primary.json} (rawData).}
+\label{fig:iters}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig16.pdf}
+\caption{Cohen's $d$ versus log mean ratio for 202 cross-JDK cells. The $|d|>50$ region reflects saturated effect sizes from very low iteration variance, not practical importance. Source: \texttt{data/crossjdk.csv}.}
+\label{fig:effects}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig15.pdf}
+\caption{Interpretable-difference map on JDK 21 (null=0): 45 strategy-hierarchy pairs by 16 branch-count/distribution columns. Blue: row strategy faster; red: column strategy faster; gray: not interpretable under the triple gate. Source: \texttt{data/comparisons.csv}, jdk=jdk21, nullPct=0.}
+\label{fig:gates}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig14.pdf}
+\caption{Bytecode forms (javap excerpts). \texttt{switch} compiles to one \texttt{invokedynamic} \texttt{typeSwitch} plus a \texttt{tableswitch}; chains compile to \texttt{instanceof}/\texttt{checkcast} sequences. Identical bytecode runs on both JDKs. Source: \texttt{data/javap\_dispatchbench.txt}.}
+\label{fig:bytecode}
+\end{figure*}
+
+\subsection{Strategy-by-strategy reading}
+
+It is worth reading the matrix strategy by strategy, because each strategy illustrates a different regime boundary. \emph{Virtual dispatch} is the control case: monomorphic cost is 1.15 ns/op at every $N$ on both runtimes (the inline cache predicts the single target and the call is devirtualized in effect), and UNIFORM cost grows from 2.6 ns/op at $N=4$ to 12.8 at $N=32$ as the call site goes megamorphic and the receiver-type check becomes a hash-table-grade lookup \cite{ref25,ref42}. Cross-JDK ratios for virtual cells span only 0.83--1.05, the tightest band of any strategy, confirming that neither runtime changed its virtual-call machinery in ways this design can detect. \emph{Visitor} adds a second virtual call: its monomorphic floor is 1.33--1.35 ns/op (about 0.18 ns/op above virtual, the price of the extra dispatch), its UNIFORM cost tracks virtual's (13.7 versus 12.8 at $N=32$ on JDK 21), and its cross-JDK ratios span 0.60--1.08, with the single 0.60 outlier at $N=4$ in a low-cost cell that does not pass the absolute-difference gate. The visitor's known extensibility trade-offs \cite{ref61} therefore buy no performance advantage in either profile; its cost is virtual dispatch plus a constant. \emph{Switch} is flat monomorphically on JDK 21 (1.12--1.17 ns/op at all $N$, both hierarchies), confirming that the \texttt{typeSwitch} bootstrap plus \texttt{tableswitch} achieves its constant-time intent when the helper inlines; its UNIFORM cost (9.4--10.2 ns/op at $N=32$) sits between chains and virtual dispatch, because the bootstrap's internal test sequence degrades more gracefully than a megamorphic call but less gracefully than a plain chain of subtype tests with fast checks \cite{ref41}. \emph{Chains} are the only strategies whose monomorphic cost depends on hierarchy and runtime jointly: open on JDK 21 walks, sealed on JDK 21 folds, both fold on JDK 25 monomorphically, and the sealed chain alone regresses polymorphically on JDK 25. That four-way interaction is the single most surprising pattern in the matrix, and it cautions against any one-sentence summary of ``chain versus switch'' performance.
+
+The gate counts reinforce the reading. Interpretable comparisons by branch count are 141/540 at $N=4$, 74/360 at $N=8$, 100/360 at $N=16$, and 252/540 at $N=32$; by distribution they are 16/360 at FIRST, 46/360 at MIDDLE, 82/540 at LAST, and 423/540 at UNIFORM. In other words, three quarters of all interpretable differences live in the polymorphic columns, and at FIRST almost nothing is interpretable at all: with a stable receiver type, the JIT erases nearly every construct difference this design can express. Performance-relevant dispatch choices exist almost exclusively where receiver types vary, which is also where production profiles are hardest to predict. Appendix A tabulates the cross-JDK ratio ranges behind Figure~\ref{fig:ratios}, and Appendix B gives the full $N=32$ cell table with intervals for readers who want to audit individual numbers.
+
+\section{Mechanism Analysis}
+
+\subsection{The switch threshold and the inline-size budget}
+
+The supplementary compilation logs identify the switch mechanism with unusual clarity. On JDK 25, the generated hidden class's \texttt{typeSwitch} method grows with branch count: 249, 305, 361, 417, and 473 bytes at $N = 16, 20, 24, 28, 32$ (56 bytes per four branches, from the per-case \texttt{instanceof} sequence and constant-pool references). HotSpot's default \texttt{FreqInlineSize} is 325 bytes: methods larger than this are not inlined at hot call sites. The generated method crosses that budget between $N=20$ (305 bytes, inlined, ratio about 1.0) and $N=24$ (361 bytes, not inlined, ratio 2.28--2.50 within-window). The log records the decision directly: from $N=24$ upward, the compilation log contains \texttt{inline\_fail} entries with reason ``hot method too big'' for the \texttt{typeSwitch} callee, and the benchmark method's compiled body calls it out-of-line. On JDK 21 the same call site is implemented through a LambdaForm chain whose generated code inlines at every measured $N$, and no threshold appears. Table~\ref{tab:mech} summarizes the evidence.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Mechanism evidence for the JDK 25 switch threshold (supplementary window, LAST). Method sizes from \texttt{javap} extraction; inline decisions from \texttt{LogCompilation}.}
+\label{tab:mech}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & typeSwitch bytes & JDK 25 inlined & Ratio 25/21 \\
+\midrule
+16 & 249 & yes & 0.99 \\
+20 & 305 & yes & 0.98--1.04 \\
+24 & 361 & no (hot method too big) & 2.28--2.50 \\
+28 & 417 & no & 2.3--2.5 \\
+32 & 473 & no & 2.3--2.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We state the epistemic status precisely. The evidence chain is: (i) a sharp performance step between $N=20$ and $N=24$ in all four cells; (ii) a generated-method size series straddling a documented HotSpot threshold at exactly that step; (iii) log entries naming the inline failure reason at and above the step, absent below it; (iv) a flat post-threshold plateau (4.44--4.50 ns/op), consistent with a fixed out-of-line call cost rather than per-branch work. This is log-supported mechanism identification. It is not parameter-level causal proof: we did not rerun with a raised \texttt{FreqInlineSize} to watch the step move, and we flag that experiment as the obvious follow-up. It is also not assembly-level confirmation: neither runtime shipped hsdis, so we cannot show the final instruction selection. Both limitations are stated here rather than smoothed over, because the distinction matters for anyone who wants to act on the finding (for example by filing a JDK issue with a reproducer).
+
+\subsection{Excluding artifact explanations}
+
+Four artifact hypotheses were checked and excluded. (1) \emph{Execution order}: the supplementary window reversed runtime order (JDK 25 first) and the threshold persisted at the same branch counts. (2) \emph{Machine epoch}: JDK 25 plateau values agree across windows within 1.8\%, while JDK 21 baselines differ by window, which is why all threshold claims use within-window ratios; an epoch artifact would have to move only the JDK 25 $N \geq 24$ cells. (3) \emph{Benchmark harness}: the same harness, forks, and isolation produced flat ratios at $N \leq 20$ in the same runs, so a harness defect would need to be branch-count-selective. (4) \emph{Bytecode difference}: both runtimes execute the identical class files (verified by checksum in the replication package), and the \texttt{javap} output is runtime-independent. The remaining explanation is the runtime's own code generation, which is what the logs describe.
+
+\subsection{Open-chain folding on JDK 25}
+
+For the open chain, the evidence is consistent with C2 folding the chain under monomorphic profiles on JDK 25. The compiled body of the $N=32$ open-chain benchmark is 528 bytes on JDK 25 against 3160 bytes on JDK 21, and the JDK 25 compilation log shows the chain specialized to the profiled receiver type with the unobserved branches pruned as unreachable under the profile. The behavioral signature matches: cost becomes independent of hit position (Figure~\ref{fig:gradient}) while UNIFORM cost stays high (6.869 ns/op), because a uniform profile gives the JIT nothing to fold to. The sealed chain shows the mirror image: already folded on JDK 21 (position-immune), it regresses under UNIFORM on JDK 25 (7.156 to 9.235 ns/op), suggesting the JDK 25 chain code generation trades polymorphic performance for monomorphic specialization in the sealed case. We describe these as folding-consistent rather than folding-proven for the same reason as above: without disassembly we cannot exhibit the final code, only its size, its log record, and its behavioral fingerprint. The fingerprint (position independence plus profile sensitivity) is, however, difficult to explain by any mechanism other than profile-guided specialization \cite{ref28,ref32}.
+
+\subsection{Supplementary cell table}
+
+Table~\ref{tab:supp} gives the full supplementary window. Two regularities deserve emphasis. First, the JDK 25 plateau is flat in $N$ (4.44--4.50 ns/op across $N \in \{24,28,32\}$, all four cells), which is what an out-of-line call to a helper that itself dispatches in near-constant time should cost; the penalty is the call and the lost specialization, not per-branch work. Second, the JDK 21 column is equally flat (1.79--1.96 ns/op), so the entire ratio step is a JDK 25 numerator effect. The supplementary window's JDK 21 baseline (about 1.8--1.95) is higher than the main window's (about 1.15) for reasons we attribute to machine epoch (the supplementary runs executed days later, under a different thermal and background-load regime); this is exactly why the paper's cross-window statements use ratios and plateau agreement rather than absolute baselines, and why Figure~\ref{fig:switch} draws the two windows with different markers. The plateau agreement across windows (4.44--4.50 supplementary versus 4.54--4.57 main, within 1.8\%) indicates the JDK 25 penalty itself is epoch-stable.
+
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\caption{Supplementary threshold window: switch means (ns/op) and within-window JDK 25/JDK 21 ratios. Source: \texttt{data/supplementary/jmh\_jdk21\_threshold.json}, \texttt{jmh\_jdk25\_threshold.json}.}
+\label{tab:supp}
+\begin{tabular}{llrrrrr}
+\toprule
+Hierarchy & Hit & $N=16$ & $N=20$ & $N=24$ & $N=28$ & $N=32$ \\
+\midrule
+sealed & FIRST & 1.847 / 1.880 (1.017) & 1.841 / 1.860 (1.011) & 1.840 / 4.489 (2.440) & 1.846 / 4.451 (2.411) & 1.824 / 4.492 (2.463) \\
+sealed & LAST & 1.955 / 1.922 (0.983) & 1.962 / 1.916 (0.977) & 1.952 / 4.440 (2.275) & 1.793 / 4.489 (2.504) & 1.962 / 4.483 (2.285) \\
+open & FIRST & 1.789 / 1.862 (1.040) & 1.792 / 1.871 (1.044) & 1.792 / 4.483 (2.501) & 1.788 / 4.475 (2.503) & 1.792 / 4.487 (2.504) \\
+open & LAST & 1.947 / 1.912 (0.982) & 1.944 / 1.910 (0.982) & 1.940 / 4.480 (2.309) & 1.792 / 4.490 (2.505) & 1.802 / 4.503 (2.499) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Discussion}
+
+\subsection{What practitioners should take away}
+
+Four guidelines follow, each bounded by the validity conditions of Section 7. First, below roughly 16 branches with a stable receiver type, choose the dispatch construct for readability: every strategy costs within about 0.2 ns/op of the others, and the gate map (Figure~\ref{fig:gates}) shows the region is flat. Second, for large \texttt{switch} dispatches (24 or more cases) on JDK 25, expect a roughly 4.5 ns/op floor per dispatch in monomorphic code where JDK 21 delivered about 1.15 ns/op; if such a switch sits in a hot path, splitting it, converting to a chain (which JDK 25 folds), or dispatching virtually are all measurably cheaper on JDK 25, and the regression should be re-measured after any JDK update since it hinges on an inlining budget that a future release may retune. Third, seal hierarchies for exhaustiveness and maintainability, not for speed: sealing accelerated only monomorphic chains on JDK 21, did nothing for \texttt{switch}, and hurt the polymorphic chain on JDK 25. Fourth, budget for the profile, not the construct: the monomorphic-to-polymorphic cliff (6--11$\times$) dwarfs every construct difference, so the highest-value optimization is usually keeping call sites monomorphic (separating hot paths by receiver type) rather than rewriting dispatch syntax. The traditional-to-pattern migration, specifically, is free: identical bytecode, identical cost.
+
+\subsection{Revising the asymptotic claims}
+
+JEP 441's O(1)-sealed / O(n)-open framing \cite{ref10} describes the bootstrap algorithm's intent, but our measurements show the realized cost is governed by two JIT decisions that the asymptotics do not mention: whether the generated \texttt{typeSwitch} inlines (a size-budget question) and whether the chain folds under the observed profile (a speculation question). At $N=32$ the realized ordering inverts the documented one on JDK 25: the ``O(n)'' open chain (1.155 ns/op monomorphic) beats the ``O(1)'' sealed switch (4.548 ns/op) by about four-fold, while on JDK 21 the sealed chain and sealed switch tie at about 1.17 ns/op. Asymptotics remain useful for reasoning about growth, but at the branch counts real code uses, constants set by inlining budgets and profile specialization decide. A more accurate mental model is: dispatch cost equals a small constant when the JIT can specialize or inline, a per-branch walk when it cannot specialize a chain, and a fixed out-of-line penalty when a generated helper outgrows its inline budget, with megamorphic profiles adding a lookup regime on top of all three.
+
+\subsection{A worked example}
+
+Consider a message router that dispatches on 32 message types, running on JDK 25, handling $10^8$ messages per day with a strongly skewed type distribution (one type dominates, the long tail is rare). Under a monomorphic-leaning profile, our $N=32$ cells price the options as follows: a pattern chain costs about 1.16 ns/op (folded), virtual dispatch about 1.15, and a pattern \texttt{switch} about 4.55. The switch penalty is about 3.4 ns per message, or 0.34 seconds of CPU per $10^8$ messages per day: negligible for this workload, and the switch's exhaustiveness checking may well be worth more than 0.34 seconds. Now move the same router into a latency-critical inner loop at $10^{10}$ dispatches per day on a saturated core: the penalty becomes 34 CPU-seconds per day, and, more importantly, the 4.55 ns floor is paid on the critical path of every request. The same arithmetic inverts under a uniform profile: chain 6.87, switch 11.28--13.41, virtual 13.22 ns/op, so the chain saves about 6.4 ns per dispatch against virtual dispatch, worth 64 CPU-seconds per $10^{10}$ dispatches. The point of the example is not the specific totals but the decision procedure: measure or bound the profile first, then read the construct prices off the appropriate column of Table~\ref{tab:keycells}. Construct choice made without a profile estimate is a coin flip between regimes that differ by an order of magnitude.
+
+\subsection{Record patterns and guarded patterns}
+
+Our design uses plain type patterns. Two richer pattern forms deserve a forward-looking note. Record patterns \cite{ref9} deconstruct components inside the case, which grows the generated \texttt{typeSwitch} method per case (each component adds its own test sequence), so the inline-size threshold should be reached at fewer cases; a switch over 16 record patterns with two components each could plausibly generate a helper comparable to our 32-case plain switch. Guarded patterns (\texttt{when} clauses) add arbitrary predicate code to the case body; that code lives in the caller, not the helper, so it should not move the threshold, but it can defeat chain folding if the guard is not profile-stable. Both predictions are testable with the replication harness by extending the generator, and we flag them as the most valuable extensions of this study. Primitive-type patterns \cite{ref12}, still in preview, would add a different selector kind whose bootstrap path differs again.
+
+\subsection{Relation to the broader literature}
+
+Our threshold finding is a concrete instance of the inlining-heuristic literature's central warning: heuristic cutoffs create cliff edges in program performance that source-level reasoning cannot see \cite{ref29,ref30,ref31}. The megamorphic cliff replicates, for pattern dispatch, the inline-cache behavior documented since the SELF era \cite{ref25,ref27}. The folding result aligns with profile-guided specialization research \cite{ref28,ref32,ref33}. What this study adds is the map: for the two most widely deployed Java runtimes, at branch counts from 4 to 32, which regime each construct occupies, and where the boundaries are. The map is perishable (any JDK release can move a boundary), which is precisely why the replication package is designed for re-execution: rerunning the matrix on a future JDK takes under an hour and regenerates every figure.
+
+\section{Threats to Validity}
+
+\emph{Single machine, virtualized.} All measurements come from one WSL2 host (AMD Ryzen 7 4800H) with CPU pinning. Absolute ns/op values will differ on other hardware; the threshold location in branch-count space depends on generated-code size, which is architecture-independent, but the plateau height is not. WSL2 scheduling noise is mitigated by pinning, isolation, and 99\% intervals, yet a bare-metal replication would strengthen the claims.
+
+\emph{Synthetic hierarchies.} Types are minimal classes with one field; real hierarchies have deeper inheritance, interfaces with default methods, and branch bodies that do work. Our design isolates dispatch cost, which is the quantity under study, but branch-body costs in production code can dwarf dispatch and can also change inlining decisions (a large branch body inflates the caller, not the \texttt{typeSwitch} helper). The threshold mechanism concerns the helper's size, which depends on case count and pattern complexity; record patterns with nested components would grow it faster per case, plausibly moving the threshold below 24. We did not measure record patterns.
+
+\emph{Position and profile are not fully separable.} FIRST/MIDDLE/LAST are monomorphic profiles at different chain positions; UNIFORM is polymorphic. A skewed-but-not-monomorphic profile (for example 90/10 across two types) would probe the folding boundary more finely and might show deoptimization effects our design cannot see. The sealed-chain JDK 25 UNIFORM regression hints at such boundary behavior.
+
+\emph{Order effects.} The main matrix ran JDK 21 before JDK 25; the supplementary window reversed the order and reproduced the threshold, which counters a pure order explanation for the headline effect. Smaller effects (a few percent) could still carry order or epoch bias, which is why the triple gate requires a 0.5 ns/op absolute floor.
+
+\emph{Mechanism evidence limits.} The inline-size mechanism is log-supported, not parameter-perturbation proven, and no disassembly was available (no hsdis on either runtime). A follow-up raising \texttt{FreqInlineSize} and a hsdis-equipped rerun are the two experiments that would close the remaining gap.
+
+\emph{Control caveat.} The load-only control contains a \texttt{getClass().hashCode()} call and is used only as a sanity bound, never subtracted.
+
+\emph{Generality across vendors.} Both runtimes are Temurin HotSpot builds. Other JVMs (OpenJ9, GraalVM) implement \texttt{typeSwitch} and chain compilation differently; our claims are HotSpot claims.
+
+\emph{Measurement bias.} The microbenchmarking literature documents biases from compilation order, code layout, and environment that can rival small effects \cite{ref15,ref16,ref19}. Our defenses are CPU pinning with serialized heavy runs, two forks per cell, 99\% intervals, an absolute-difference floor of 0.5 ns/op in every interpretability claim, identical bytecode across runtimes, and a reversed-order supplementary window for the headline threshold. Effects below the gate floor (for example the visitor's single 0.60 cross-JDK ratio at $N=4$) are reported as not interpretable rather than as findings. Residual bias at the few-percent level cannot be excluded for the smallest reported contrasts, and none of our conclusions depends on a contrast smaller than 30\% except the equivalence claim, which is a null result bounded by the gate: pattern and traditional chains differ by at most 0.10 ns/op in the worst cell, and any residual bias would have to act identically on two bytecode-identical methods to hide a real difference.
+
+\emph{Construct validity of ``dispatch cost.''} Our branch bodies return a constant field, so measured cost is dispatch plus one field load plus loop overhead (bounded by the load-only control at about 2.33 ns/op, which itself includes a \texttt{hashCode} call and is therefore an overestimate of loop overhead). Real branch bodies add work that is common to all strategies and would compress relative differences; the absolute dispatch prices in Table~\ref{tab:keycells} should be read as the dispatch component to add to branch-body cost, not as whole-operation predictions. Where branch bodies differ in size across strategies in real code (a visitor's \texttt{visit} methods versus inline case bodies), inlining of the bodies themselves becomes part of the comparison and our isolation no longer holds.
+
+\section{Conclusion}
+
+We measured Java pattern-matching dispatch across 404 preregistered configurations on JDK 21 and JDK 25 with identical bytecode. Dispatch cost turned out to be a joint property of construct, branch count, receiver profile, and runtime version. The open chain's linear walk disappears on JDK 25 under monomorphic profiles (4.935 to 1.155 ns/op at 32 branches), consistent with profile-guided folding. Switch pattern matching regresses about 3.93-fold at 32 branches on JDK 25, with a sharp threshold between 20 and 24 branches that compilation logs tie to the generated \texttt{typeSwitch} method crossing HotSpot's 325-byte frequent-inline budget. Polymorphism dominates everything else, multiplying costs six- to eleven-fold, while the traditional cast chain and the pattern chain are indistinguishable in all 80 paired cells. The practical lesson is to benchmark the profile and the runtime you ship, at the branch counts you ship, because the constants that decide dispatch cost live in JIT heuristics that change between releases. The replication package makes that re-measurement a one-command exercise for the next JDK.
+
+\input{appendix.tex}
+
+\section*{Declarations}
+
+\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\textbf{Competing interests.} The author declares no competing interests.
+
+\textbf{Data availability.} All frozen data (404-configuration main matrix, supplementary threshold runs, compilation logs), analysis scripts, benchmark sources, and figure-generation code are available in the replication package at \url{https://github.com/ToniAdreal/pattern-dispatch-jdk-replication}. Every figure in this paper can be regenerated from the frozen data with \texttt{figures/make\_figures.py}.
+
+\textbf{AI disclosure.} AI-assisted tools were used for language editing and figure design. All numbers come from frozen experimental records.
+
+\input{references.tex}
+
+\end{document}
