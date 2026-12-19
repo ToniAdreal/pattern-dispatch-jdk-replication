@@ -154,10 +154,10 @@ def fig01():
     ax.set_ylim(0, 3.4)
     ax.axis("off")
     boxes = [
-        (0.1, 1.9, 1.15, 0.95, "Source\ngeneration\n(gen_sources.py)", NAVY),
+        (0.05, 1.9, 1.25, 0.95, "Source\ngeneration\ngen_sources.py", NAVY),
         (1.55, 1.9, 1.05, 0.95, "javac 21\n(class 65)", NAVY),
         (2.9, 1.9, 1.05, 0.95, "Same\nbytecode", NAVY),
-        (4.25, 1.75, 1.7, 1.25, "JMH 1.37 benchmarking\n202 combos each", NAVY),
+        (4.2, 1.7, 1.8, 1.3, "JMH 1.37\nbenchmarking\n202 combos each", NAVY),
         (6.25, 1.9, 1.05, 0.95, "Raw JMH\nJSON", NAVY),
         (7.6, 1.9, 1.05, 0.95, "analyze.py\nfrozen tables", NAVY),
         (8.95, 1.9, 0.95, 0.95, "Decision\ngates", BRICK),
@@ -165,7 +165,8 @@ def fig01():
     for x, y, w, h, label, color in boxes:
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.04",
                                     fc="white", ec=color, lw=1.6))
-        ax.text(x + w / 2, y + h / 2, label, ha="center", va="center", fontsize=7.2, color=NAVY)
+        yt = y + h - 0.30 if label.startswith("JMH") else y + h / 2
+        ax.text(x + w / 2, yt, label, ha="center", va="center", fontsize=6.2, color=NAVY)
     for i in range(len(boxes) - 1):
         x0 = boxes[i][0] + boxes[i][2]
         x1 = boxes[i + 1][0]
@@ -173,15 +174,15 @@ def fig01():
         ax.annotate("", xy=(x1, y), xytext=(x0, y),
                     arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.4))
     for j, lab in enumerate(["JDK 21\n21.0.13.1", "JDK 25\n25.0.5.1"]):
-        x = 4.35 + j * 0.85
+        x = 4.32 + j * 0.88
         ax.add_patch(FancyBboxPatch((x, 1.85), 0.78, 0.42, boxstyle="round,pad=0.01,rounding_size=0.03",
                                     fc="#eef3f8", ec=GRAYBLUE, lw=1.1))
         ax.text(x + 0.39, 2.06, lab, ha="center", va="center", fontsize=6.2, color=NAVY)
-    ax.add_patch(FancyBboxPatch((4.0, 0.25), 2.2, 1.15, boxstyle="round,pad=0.02,rounding_size=0.04",
+    ax.add_patch(FancyBboxPatch((3.65, 0.25), 2.9, 1.15, boxstyle="round,pad=0.02,rounding_size=0.04",
                                 fc="white", ec=OLIVE, lw=1.4))
-    ax.text(5.1, 1.18, "Isolation: sqj-job CPUs 0-3, 6 GiB", ha="center", fontsize=6.8, color=NAVY)
-    ax.text(5.1, 0.88, "HEAVY_LOCK serial execution", ha="center", fontsize=6.8, color=NAVY)
-    ax.text(5.1, 0.58, "Temurin HotSpot, WSL2 x86-64", ha="center", fontsize=6.8, color=NAVY)
+    ax.text(5.1, 1.18, "Isolation: sqj-job CPUs 0-3, 6 GiB", ha="center", fontsize=6.6, color=NAVY)
+    ax.text(5.1, 0.88, "HEAVY_LOCK serial execution", ha="center", fontsize=6.6, color=NAVY)
+    ax.text(5.1, 0.58, "Temurin HotSpot, WSL2 x86-64", ha="center", fontsize=6.6, color=NAVY)
     ax.plot([5.1, 5.1], [1.4, 1.75], color=GRAYBLUE, lw=1.2)
     save(fig, "fig01.png")
 
@@ -316,7 +317,7 @@ def fig05():
         anch_r = [d["jdk25"][n][0] / d["jdk21"][n][0] for n in anch_ns]
         ax.plot(anch_ns, anch_r, color=color, marker=marker, mfc="white", lw=0, ms=5)
     ax.axvspan(20, 24, color="#f2e3c9", alpha=0.7, zorder=0)
-    ax.text(22, 3.55, "threshold\n20-24", ha="center", fontsize=7, color="#7a5b1e")
+    ax.text(22, 3.92, "threshold\n20-24", ha="center", fontsize=7, color="#7a5b1e")
     ax.axhline(1.0, color=WARMGRAY, lw=0.9)
     ax.set_xscale("log", base=2)
     ax.set_xticks([4, 8, 16, 20, 24, 28, 32])
@@ -324,7 +325,7 @@ def fig05():
     ax.set_xlabel("Branches N (LAST, null=0)")
     ax.set_ylabel("JDK 25 / JDK 21 mean ratio")
     ax.set_title("(a) Switch ratio by branch count", loc="left")
-    ax.legend(frameon=False, fontsize=6.8)
+    ax.legend(frameon=False, fontsize=6.8, loc="center left", bbox_to_anchor=(0.02, 0.60))
     ax.grid(axis="y", color="#e5e5e5", lw=0.6)
     ax2 = axes[1]
     for hier, ls in [("sealed", "-"), ("open", "--")]:
@@ -339,7 +340,7 @@ def fig05():
     ax2.set_xlabel("Branches N (supplementary window, LAST)")
     ax2.set_ylabel("ns/op")
     ax2.set_title("(b) Same-window absolute means", loc="left")
-    ax2.legend(frameon=False, fontsize=6.8)
+    ax2.legend(frameon=False, fontsize=6.8, loc="center right", bbox_to_anchor=(0.99, 0.40))
     ax2.grid(axis="y", color="#e5e5e5", lw=0.6)
     save(fig, "fig05.png")
 
@@ -369,7 +370,8 @@ def fig06():
     ax.set_xlabel("Branches N (UNIFORM, JDK 21)")
     ax.set_ylabel("ns/op (log scale)")
     ax.set_title("Polymorphic scaling, JDK 21", loc="left")
-    ax.legend(frameon=False, fontsize=6.6, loc="upper left")
+    ax.set_ylim(1.2, 90)
+    ax.legend(frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=6.6, loc="upper left")
     ax.grid(axis="y", color="#e5e5e5", lw=0.6, which="both")
     save(fig, "fig06.png")
 
@@ -387,7 +389,8 @@ def fig07():
         ax.set_title("JDK 21" if jdk == "jdk21" else "JDK 25", loc="left")
         ax.grid(axis="y", color="#e5e5e5", lw=0.6, which="both")
     axes[0].set_ylabel("ns/op (log scale)")
-    axes[0].legend(frameon=False, fontsize=6.6, loc="upper left")
+    axes[0].set_ylim(1.2, 90)
+    axes[0].legend(frameon=True, facecolor="white", framealpha=0.9, edgecolor="none", fontsize=6.6, loc="upper left")
     save(fig, "fig07.png")
 
 
@@ -467,7 +470,7 @@ def fig10():
 
 # ---------------------------------------------------------------- Fig.11
 def fig11():
-    fig, ax = plt.subplots(figsize=(7.2, 3.0))
+    fig, ax = plt.subplots(figsize=(7.2, 3.3))
     order = ["instanceofPattern", "traditional", "switch", "virtual", "visitor"]
     xpos = 0
     xticks, xlabels = [], []
@@ -488,11 +491,11 @@ def fig11():
     ax.set_xticklabels(xlabels, rotation=12, ha="right")
     ax.set_ylabel("JDK 25 / JDK 21 ratio (log scale)")
     ax.set_title("Cross-JDK ratios for all 202 matched cells", loc="left")
-    ax.annotate("open-chain monomorphic\nimprovement (0.23-0.44)", xy=(18, 0.24), xytext=(30, 0.3),
+    ax.annotate("open-chain monomorphic\nimprovement (0.23-0.44)", xy=(18, 0.24), xytext=(36, 0.26),
                 fontsize=7, color=NAVY, arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.9))
-    ax.annotate("switch N=32 regression\n(3.9-4.1)", xy=(95, 3.95), xytext=(112, 3.2),
+    ax.annotate("switch N=32 regression\n(3.9-4.1)", xy=(97, 4.0), xytext=(124, 3.5),
                 fontsize=7, color=BRICK, arrowprops=dict(arrowstyle="->", color=BRICK, lw=0.9))
-    ax.legend(frameon=False, fontsize=7, loc="center left")
+    ax.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.20), ncol=5)
     ax.grid(axis="y", color="#e5e5e5", lw=0.6, which="both")
     save(fig, "fig11.png")
 
@@ -518,7 +521,7 @@ def fig12():
             ax.text(i, max(a, b) + 0.3, f"{pct:+.0f}%", ha="center", fontsize=6.6,
                     color=OLIVE if pct < 0 else BRICK)
         ax.set_xticks(x)
-        ax.set_xticklabels(labels, fontsize=6.4)
+        ax.set_xticklabels(labels, fontsize=6.2, rotation=28, ha="right")
         ax.set_title("JDK 21" if jdk == "jdk21" else "JDK 25", loc="left")
         ax.grid(axis="y", color="#e5e5e5", lw=0.6)
     axes[0].set_ylabel("ns/op (UNIFORM)")
@@ -601,8 +604,13 @@ def fig14():
     def short(line):
         s = " ".join(line.split())
         if "//" in s:
-            s = s.split("//")[0].strip() + "  // " + s.split("//")[1].strip().split()[-1]
-        return s[:52]
+            code = s.split("//")[0].strip()
+            tok = s.split("//")[1].strip().split()[-1]
+            tok = tok.split("/")[-1] if len(tok) > 20 else tok
+            s = code + "  // " + tok
+        if len(s) > 56:
+            s = s[:53].rsplit(" ", 1)[0] + " ..."
+        return s
 
     fig, axes = plt.subplots(2, 1, figsize=(7.2, 3.4))
     for ax, title, lines in [
@@ -613,7 +621,7 @@ def fig14():
         ax.set_title(title, loc="left", fontsize=8.6, color=NAVY)
         text = "\n".join(short(ln) for ln in lines)
         ax.text(0.01, 0.98, text, transform=ax.transAxes, va="top", ha="left",
-                fontsize=6.4, family="DejaVu Sans Mono",
+                fontsize=6.2, family="DejaVu Sans Mono",
                 bbox=dict(boxstyle="round,pad=0.4", fc="#f7f9fb", ec=GRAYBLUE))
     fig.text(0.5, 0.01, "Same javac-21 bytecode on both runtimes; cross-JDK differences are runtime (JIT / bootstrap) effects.",
              ha="center", fontsize=7.4, color=BRICK)
@@ -642,13 +650,18 @@ def fig15():
                 mat[i, j] = 0
             else:
                 mat[i, j] = 1 if r["faster"] == a else -1
-    fig, ax = plt.subplots(figsize=(7.2, 4.6))
+    fig, ax = plt.subplots(figsize=(7.2, 6.6))
     cmap = matplotlib.colors.ListedColormap([BRICK, "#e8e8e8", NAVY])
-    ax.imshow(mat, cmap=cmap, vmin=-1, vmax=1, aspect="auto")
-    ax.set_xticks(range(len(cols)))
-    ax.set_xticklabels([f"N={n}\n{h}" for n, h in cols], fontsize=5.6)
-    ax.set_yticks(range(len(pairs)))
-    ax.set_yticklabels([f"{a} vs {b}" for a, b in pairs], fontsize=4.6)
+    cmap.set_bad("white")
+    ax.pcolormesh(np.arange(len(cols) + 1), np.arange(len(pairs) + 1), mat,
+                  cmap=cmap, vmin=-1, vmax=1, edgecolors="white", linewidths=0.4)
+    ax.invert_yaxis()
+    ax.set_xticks([i + 0.5 for i in range(len(cols))])
+    ax.set_xticklabels([f"N={n}\n{h}" for n, h in cols], fontsize=6.2)
+    ax.set_yticks([i + 0.5 for i in range(len(pairs))])
+    short = lambda t: t.replace("instanceofPattern", "pattern").replace("traditional", "trad.")
+    ax.set_yticklabels([f"{short(a)} vs {short(b)}" for a, b in pairs], fontsize=5.4)
+    ax.tick_params(length=0)
     ax.set_title("Interpretable-difference map, JDK 21 (null=0); blue = row strategy faster, red = column strategy faster",
                  loc="left", fontsize=8.2)
     save(fig, "fig15.png")
@@ -666,7 +679,7 @@ def fig16():
     ax.axhspan(-50, 50, color="#f2f2f2", zorder=0)
     ax.axhline(50, color=WARMGRAY, lw=0.8, ls="--")
     ax.axhline(-50, color=WARMGRAY, lw=0.8, ls="--")
-    ax.text(1.9, 120, "|d| > 50: saturated\n(low iteration SD)", fontsize=7, color="#555555")
+    ax.text(0.45, 290, "|d| > 50: saturated\n(low iteration SD)", fontsize=7, color="#555555")
     ax.axvline(0, color=WARMGRAY, lw=0.9)
     ax.set_xlabel("log2(JDK 25 / JDK 21 mean ratio)")
     ax.set_ylabel("Cohen's d")
